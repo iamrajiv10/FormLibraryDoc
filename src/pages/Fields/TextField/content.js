@@ -1,44 +1,22 @@
 export const overviewContent = {
   title: 'Text Field',
-  description: 'TextField is one of the most commonly used fields in forms.',
-  details:
-    'It allows users to enter single-line text information such as names, usernames, titles, and other short values.',
-  conclusion:
-    'TextFields are rendered automatically by Form Library when the field type is set to "type: text".'
-};
-
-export const basicExampleContent = {
-  title: 'Basic Example',
   description:
-    'TextFields are rendered automatically by the Form component when the field type is set to "text".',
-  conclusion:
-    'Like all Form Library fields, TextFields support validation, responsive layouts, styling customization, initial values, disabled states, and conditional rendering.'
+    'The Text Field is one of the most commonly used fields in forms. It allows users to enter single-line text information such as names, usernames, titles, and other short values.',
+  details: [
+    'TextFields are rendered automatically by Form Library when the field type is set to "text".',
+    'They are ideal for capturing short, single-line text input and provide a better user experience than standard inputs when combined with placeholders, labels, and validation.'
+  ]
 };
 
-export const propertiesContent = {
-  title: 'Properties'
-};
-
-export const stylingContent = {
-  title: 'Styling',
-  description: 'TextFields support both field-level styling and label styling.'
-};
-
-export const validationContent = {
-  title: 'Validation',
-  description: 'TextFields support the same validation system used throughout Form Library.'
-};
-
-
-export const fullExampleContent = {
-  title: 'Full Example',
-  description: 'This example demonstrates validation, styling, responsive layouts, and grid support.'
-};
-
-export const relatedDocsContent = {
-  title: 'Related Documentation',
+export const relatedDocs = {
   components: ['Form', 'ConditionalForm'],
-  fields: ['Email Field', 'Password Field', 'Select Field', 'Checkbox Group', 'Textarea'],
+  fields: [
+    'Email Field',
+    'Password Field',
+    'Select Field',
+    'Checkbox Group',
+    'Textarea'
+  ],
   features: [
     'Validation',
     'Grid Layout',

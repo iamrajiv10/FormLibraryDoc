@@ -36,18 +36,6 @@ export const propsData = [
     description: 'Disables field interaction'
   },
   {
-    property: 'prefix',
-    type: 'string',
-    required: 'No',
-    description: 'Displays content before input value'
-  },
-  {
-    property: 'suffix',
-    type: 'string',
-    required: 'No',
-    description: 'Displays content after input value'
-  },
-  {
     property: 'grid',
     type: 'object',
     required: 'No',
@@ -64,6 +52,18 @@ export const propsData = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
-  }
+  },
+  {
+    property: 'prefix',
+    type: 'string',
+    required: 'No',
+    description: 'Displays content before input value'
+  },
+  {
+    property: 'suffix',
+    type: 'string',
+    required: 'No',
+    description: 'Displays content after input value'
+  },
 ];
 

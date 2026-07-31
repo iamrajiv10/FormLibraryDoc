@@ -36,6 +36,24 @@ export const propsData = [
     description: 'Disables editing'
   },
   {
+    property: 'grid',
+    type: 'object',
+    required: 'No',
+    description: 'Responsive layout configuration'
+  },
+  {
+    property: 'style',
+    type: 'object',
+    required: 'No',
+    description: 'Field styling'
+  },
+  {
+    property: 'labelStyle',
+    type: 'object',
+    required: 'No',
+    description: 'Label styling'
+  },
+  {
     property: 'prefix',
     type: 'string',
     required: 'No',
@@ -59,22 +77,5 @@ export const propsData = [
     required: 'No',
     description: 'controls decimal places'
   },
-  {
-    property: 'style',
-    type: 'object',
-    required: 'No',
-    description: 'Field styling'
-  },
-  {
-    property: 'labelStyle',
-    type: 'object',
-    required: 'No',
-    description: 'Label styling'
-  },
-  {
-    property: 'grid',
-    type: 'object',
-    required: 'No',
-    description: 'Responsive layout configuration'
-  }
+
 ];

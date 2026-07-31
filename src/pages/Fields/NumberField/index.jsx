@@ -205,6 +205,7 @@ function NumberField() {
           snippet={prefixSnippet}
           fullCode={prefixFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="suffix"
@@ -213,6 +214,7 @@ function NumberField() {
           snippet={suffixSnippet}
           fullCode={suffixFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="maxDigits"
@@ -222,6 +224,7 @@ function NumberField() {
           fullCode={maxDigitFullCode}
           note={'The user can enter up to 10 digits only.'}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="precision"
