@@ -82,7 +82,7 @@ function NumberField() {
 
       <ContentSection
         id="basic-example"
-        title="Basic Example"
+        title="Basic Example (Mandatory Properties)"
       >
         <Typography >
           Number Fields are rendered when the field type is set to
@@ -121,7 +121,7 @@ function NumberField() {
 
       <ContentSection
         id="properties"
-        title="Properties"
+        title="Validation Properties"
       >
         <PropertyExample
           title="required"
@@ -154,6 +154,13 @@ function NumberField() {
         >
         </PropertyExample>
 
+      </ContentSection>
+            <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
         <PropertyExample
           title="grid"
           description="Control how the field is displayed within responsive layouts."
@@ -162,6 +169,7 @@ function NumberField() {
           fullCode={gridFullCode}
         >
         </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="style"
@@ -170,6 +178,7 @@ function NumberField() {
           snippet={styleSnippet}
           fullCode={styleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="labelStyle"
@@ -179,6 +188,16 @@ function NumberField() {
           fullCode={labelStyleFullCode}
         />
 
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
+      </ContentSection>
+            <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="other"
+        title="Other Properties"
+      >
         <PropertyExample
           title="prefix"
           description="Adds a static value before the number input."
@@ -212,61 +231,7 @@ function NumberField() {
           fullCode={precisionFullCode}
           note={'Allowed: 100.25  . Use "0" if do not want decimal value.'}
         />
-      </ContentSection>
-            <Divider sx={{ my: 2 }} />
-
-      <ContentSection
-        id="styling"
-        title="Styling"
-      >
-        <Typography >
-          Number Fields support both field-level styling and global styling.
-        </Typography>
-
-        <CodeSection
-          title="Field Styling Example"
-          snippet={stylingFieldSnippet}
-        />
-
-        <CodeSection
-          title="Label Styling Example"
-          snippet={stylingLabelSnippet}
-        />
-
-        <InfoCallout>
-          Field-level styles override global form styles.
-        </InfoCallout>
-      </ContentSection>
-            <Divider sx={{ my: 2 }} />
-
-      <ContentSection
-        id="validation"
-        title="Validation"
-      >
-        <Typography >
-          Number Fields support Form Library&apos;s built-in validation system.
-        </Typography>
-
-        <CodeSection
-          title="Required Validation"
-          snippet={validationSnippet}
-        />
-
-        <InfoCallout >
-          If the field is left empty during submission, validation automatically
-          prevents form submission.
-        </InfoCallout>
-        <Box sx={{my:4}}></Box>
-
-        <CodeSection
-          title="Custom Validation Message"
-          snippet={validationMessageSnippet}
-        />
-
-        <InfoCallout
-        >
-          Age is required.
-        </InfoCallout>
+        
       </ContentSection>
 
             <Divider sx={{ my: 2 }} />
@@ -275,22 +240,14 @@ function NumberField() {
         id="full-example"
         title="Full Example"
       >
-        <Typography >
-          This example demonstrates validation, styling, responsive layouts,
-          and initial values working together.
-        </Typography>
 
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 450 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates a complete form with various field types, including number fields with different configurations."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
           fullCode={fullExampleCode}
         />
+        
       </ContentSection>
             <Divider sx={{ my: 2 }} />
 
