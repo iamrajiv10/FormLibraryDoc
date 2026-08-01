@@ -36,6 +36,12 @@ export const textareaFieldProps = [
     description: 'Disables editing'
   },
   {
+    property: 'grid',
+    type: 'object',
+    required: 'No',
+    description: 'Responsive layout configuration'
+  },
+  {
     property: 'style',
     type: 'object',
     required: 'No',
@@ -46,11 +52,8 @@ export const textareaFieldProps = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
-  },
-  {
-    property: 'grid',
-    type: 'object',
-    required: 'No',
-    description: 'Responsive layout configuration'
   }
 ];
+
+export const propsData = textareaFieldProps;
+

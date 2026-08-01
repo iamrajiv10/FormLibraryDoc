@@ -172,6 +172,48 @@ function Example() {
 
 export default Example;`;
 
+export const gridSnippet = `{
+  label: "Select Options",
+  name: "options",
+  type: "checkboxGroup",
+
+  options: [
+    "Option 1",
+    "Option 2"
+  ],
+
+  grid: {
+    md: 6,
+    xs: 12
+  }
+}`;
+
+export const gridFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Select Options",
+      name: "options",
+      type: "checkboxGroup",
+      options: [
+        "Option 1",
+        "Option 2"
+      ],
+
+      grid: {
+        md: 6,
+        xs: 12
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
 export const fullExampleSnippet = `const formData = [
   {
     label: "Select Technologies",
@@ -193,7 +235,7 @@ export const fullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const fullExampleFullCode = `import { Form } from 'skemvora';
+export const fullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {

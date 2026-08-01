@@ -63,6 +63,19 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const gridExampleData = [
+  {
+    label: 'Select Options',
+    name: 'options',
+    type: 'checkboxGroup',
+    options: ['Option 1', 'Option 2'],
+    grid: {
+      md: 6,
+      xs: 12
+    }
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Select Technologies',

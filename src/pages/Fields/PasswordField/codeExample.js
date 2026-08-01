@@ -252,7 +252,7 @@ export const fullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const fullExampleFullCode = `import { Form } from 'skemvora';
+export const fullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {

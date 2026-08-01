@@ -1,5 +1,8 @@
-export const importSnippet = `import { Form } from 'skemvora';
-`;
+/* ==========================================
+   IMPORT
+========================================== */
+
+export const importSnippet = `import { Form } from 'skemvora';`;
 
 export const importFullCode = importSnippet;
 
@@ -36,7 +39,40 @@ export const basicExampleSnippet = `const formData = [
 
 <Form data={formData} />`;
 
-export const basicExampleFullCode = basicExampleSnippet;
+export const basicExampleFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+      required: true
+    },
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      required: true
+    },
+    {
+      label: "Password",
+      name: "password",
+      type: "password",
+      required: true
+    },
+    {
+      label: "Gender",
+      name: "gender",
+      type: "radio",
+      options: ["Male", "Female"]
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 /* ==========================================
    FIELD CONFIGURATION
@@ -46,7 +82,11 @@ export const fieldConfigurationSnippet = `{
   label: "Email Address",
   name: "email",
   type: "email",
-  required: true
+  required: true,
+  errorMessage: "Please enter your email.",
+  style: { borderRadius: "8px" },
+  labelStyle: { color: "#1976d2" },
+  grid: { md: 6, xs: 12 }
 }`;
 
 export const fieldConfigurationFullCode =
@@ -65,7 +105,22 @@ export const submitSnippet = `const handleSubmit = (formValues) => {
   onSubmit={handleSubmit}
 />`;
 
-export const submitFullCode = submitSnippet;
+export const submitFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const handleSubmit = (formValues) => {
+    console.log(formValues);
+  };
+
+  return (
+    <Form
+      data={formData}
+      onSubmit={handleSubmit}
+    />
+  );
+}
+
+export default Example;`;
 
 export const submitResponseSnippet = `{
   fullName: "John Doe",
@@ -90,7 +145,22 @@ export const onChangeSnippet = `const handleChange = (formValues) => {
   onChange={handleChange}
 />`;
 
-export const onChangeFullCode = onChangeSnippet;
+export const onChangeFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const handleChange = (formValues) => {
+    console.log(formValues);
+  };
+
+  return (
+    <Form
+      data={formData}
+      onChange={handleChange}
+    />
+  );
+}
+
+export default Example;`;
 
 /* ==========================================
    REQUIRED VALIDATION
@@ -103,36 +173,131 @@ export const validationSnippet = `{
   required: true
 }`;
 
-export const validationFullCode = validationSnippet;
+export const validationFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+      required: true
+    },
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      required: true,
+      errorMessage: "Please enter your email."
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 /* ==========================================
    INITIAL VALUES
 ========================================== */
 
-export const initialValueSnippet = `{
+export const initialValueSnippet = `// 1) Via initialValues prop
+<Form
+  data={formData}
+  initialValues={{
+    firstName: "John",
+    email: "john@example.com"
+  }}
+/>
+
+// 2) Via defaultValue on a field
+{
   label: "Country",
   name: "country",
   type: "text",
-  value: "India"
+  defaultValue: "India"
 }`;
 
-export const initialValueFullCode =
-  initialValueSnippet;
+export const initialValueFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "First Name",
+      name: "firstName",
+      type: "text",
+      required: true
+    },
+    {
+      label: "Country",
+      name: "country",
+      type: "text",
+      defaultValue: "India"
+    },
+    {
+      label: "Email",
+      name: "email",
+      type: "email",
+      required: true
+    }
+  ];
+
+  return (
+    <Form
+      data={formData}
+      initialValues={{
+        firstName: "John",
+        email: "john@example.com"
+      }}
+    />
+  );
+}
+
+export default Example;`;
 
 /* ==========================================
    DISABLED FIELD
 ========================================== */
 
 export const disabledFieldSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-  value: "john@example.com",
+  label: "User ID",
+  name: "userId",
+  type: "text",
+  defaultValue: "USR-12345",
   disabled: true
 }`;
 
-export const disabledFieldFullCode =
-  disabledFieldSnippet;
+export const disabledFieldFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "User ID",
+      name: "userId",
+      type: "text",
+      defaultValue: "USR-12345",
+      disabled: true
+    },
+    {
+      label: "Account Type",
+      name: "accType",
+      type: "select",
+      options: ["Free", "Pro", "Enterprise"],
+      defaultValue: "Pro",
+      disabled: true
+    },
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+      required: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 /* ==========================================
    GRID LAYOUT
@@ -143,6 +308,7 @@ export const gridLayoutSnippet = `[
     label: "First Name",
     name: "firstName",
     type: "text",
+    required: true,
     grid: {
       md: 6,
       xs: 12
@@ -152,15 +318,55 @@ export const gridLayoutSnippet = `[
     label: "Last Name",
     name: "lastName",
     type: "text",
+    required: true,
     grid: {
       md: 6,
+      xs: 12
+    }
+  },
+  {
+    label: "Email",
+    name: "email",
+    type: "email",
+    required: true,
+    grid: {
+      md: 12,
       xs: 12
     }
   }
 ]`;
 
-export const gridLayoutFullCode =
-  gridLayoutSnippet;
+export const gridLayoutFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "First Name",
+      name: "firstName",
+      type: "text",
+      required: true,
+      grid: { md: 6, xs: 12 }
+    },
+    {
+      label: "Last Name",
+      name: "lastName",
+      type: "text",
+      required: true,
+      grid: { md: 6, xs: 12 }
+    },
+    {
+      label: "Email",
+      name: "email",
+      type: "email",
+      required: true,
+      grid: { md: 12, xs: 12 }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 /* ==========================================
    GLOBAL STYLING
@@ -168,16 +374,44 @@ export const gridLayoutFullCode =
 
 export const globalStylingSnippet = `<Form
   data={formData}
-  globalStyles={{
-    labelColor: "#333",
-    fieldBorderColor: "#1976d2",
+  formStyles={{
+    formContainer: { gap: "20px" },
     labelGap: "8px",
-    fieldGap: "20px"
+    label: { color: "#1976d2", fontWeight: "600" },
+    input: {
+      borderRadius: "8px",
+      padding: "12px"
+    },
+    error: { color: "red", fontStyle: "italic" }
   }}
 />`;
 
-export const globalStylingFullCode =
-  globalStylingSnippet;
+export const globalStylingFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    { label: "Full Name", name: "fullName", type: "text", required: true },
+    { label: "Email", name: "email", type: "email", required: true }
+  ];
+
+  return (
+    <Form
+      data={formData}
+      formStyles={{
+        formContainer: { gap: "20px" },
+        labelGap: "8px",
+        label: { color: "#1976d2", fontWeight: "600" },
+        input: {
+          borderRadius: "8px",
+          padding: "12px"
+        },
+        error: { color: "red", fontStyle: "italic" }
+      }}
+    />
+  );
+}
+
+export default Example;`;
 
 /* ==========================================
    FIELD LEVEL STYLING
@@ -197,8 +431,34 @@ export const fieldLevelStylingSnippet = `{
   }
 }`;
 
-export const fieldLevelStylingFullCode =
-  fieldLevelStylingSnippet;
+export const fieldLevelStylingFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+      required: true
+    },
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      required: true,
+      style: {
+        borderColor: "green"
+      },
+      labelStyle: {
+        color: "green"
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 /* ==========================================
    CUSTOM BUTTONS
@@ -207,7 +467,8 @@ export const fieldLevelStylingFullCode =
 export const customButtonsSnippet = `const buttons = [
   {
     label: "Back",
-    type: "button"
+    type: "button",
+    onClick: (values) => console.log("Back clicked")
   },
   {
     label: "Next",
@@ -220,8 +481,42 @@ export const customButtonsSnippet = `const buttons = [
   buttons={buttons}
 />`;
 
-export const customButtonsFullCode =
-  customButtonsSnippet;
+export const customButtonsFullCode = `import { Form } from 'skemvora';
+
+function Example() {
+  const formData = [
+    { label: "Email", name: "email", type: "email", required: true }
+  ];
+
+  const buttons = [
+    {
+      id: "back",
+      label: "Back",
+      type: "button",
+      onClick: (values) => console.log("Back clicked", values)
+    },
+    {
+      id: "next",
+      label: "Next",
+      type: "submit"
+    }
+  ];
+
+  return (
+    <Form
+      data={formData}
+      buttons={buttons}
+      buttonContainerStyle={{
+        display: "flex",
+        gap: "12px",
+        justifyContent: "flex-end",
+        marginTop: "12px"
+      }}
+    />
+  );
+}
+
+export default Example;`;
 
 /* ==========================================
    DEFAULT ERROR MESSAGE
@@ -231,3 +526,4 @@ export const defaultErrorSnippet = `"This is a required field."`;
 
 export const defaultErrorFullCode =
   defaultErrorSnippet;
+

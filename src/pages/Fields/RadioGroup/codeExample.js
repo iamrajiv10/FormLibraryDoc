@@ -326,7 +326,7 @@ export const radioFullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const radioFullExampleFullCode = `import { Form } from 'skemvora';
+export const radioFullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {

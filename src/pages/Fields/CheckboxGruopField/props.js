@@ -1,44 +1,63 @@
-export const checkboxGroupProps = [
+export const propsData = [
   {
-    name: 'options',
-    type: 'array',
-    required: true,
-    description: 'List of selectable options.'
-  },
-  {
-    name: 'required',
-    type: 'boolean',
-    required: false,
-    description: 'Enables validation.'
-  },
-  {
-    name: 'errorMessage',
+    property: 'label',
     type: 'string',
-    required: false,
-    description: 'Custom validation message.'
+    required: 'Yes',
+    description: 'Checkbox Group label'
   },
   {
-    name: 'disabled',
+    property: 'name',
+    type: 'string',
+    required: 'Yes',
+    description: 'Unique field identifier'
+  },
+  {
+    property: 'type',
+    type: 'string',
+    required: 'Yes',
+    description: 'Must be "checkboxGroup"'
+  },
+  {
+    property: 'options',
+    type: 'array',
+    required: 'Yes',
+    description: 'List of selectable options'
+  },
+  {
+    property: 'required',
     type: 'boolean',
-    required: false,
-    description: 'Disables selection.'
+    required: 'No',
+    description: 'Enables validation'
   },
   {
-    name: 'style',
-    type: 'object',
-    required: false,
-    description: 'Field styling.'
+    property: 'errorMessage',
+    type: 'string',
+    required: 'No',
+    description: 'Custom validation message'
   },
   {
-    name: 'labelStyle',
-    type: 'object',
-    required: false,
-    description: 'Label styling.'
+    property: 'disabled',
+    type: 'boolean',
+    required: 'No',
+    description: 'Disables selection'
   },
   {
-    name: 'grid',
+    property: 'style',
     type: 'object',
-    required: false,
-    description: 'Responsive layout configuration.'
+    required: 'No',
+    description: 'Field styling'
+  },
+  {
+    property: 'labelStyle',
+    type: 'object',
+    required: 'No',
+    description: 'Label styling'
+  },
+  {
+    property: 'grid',
+    type: 'object',
+    required: 'No',
+    description: 'Responsive layout configuration'
   }
 ];
+

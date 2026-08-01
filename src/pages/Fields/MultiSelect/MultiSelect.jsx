@@ -1,27 +1,58 @@
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
-
 import {
   PageHeader,
   ContentSection,
-  PropsSection,
   PropertyExample,
-  CodeSection,
+  PropsSection,
   InfoCallout,
-  ChipGroup,
+  ChipGroup
 } from '../../../components/Customs';
 
-import { overviewContent, relatedDocs, nextStepContent } from './content';
-import { basicExampleData, mandatoryExampleData, fullExampleData } from './multiSelectData';
+import {
+  overviewContent,
+  relatedDocs,
+  nextStepContent
+} from './content';
+
+import {
+  basicExampleData,
+  searchableExampleData,
+  maxSelectionExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
+  disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  fullExampleData
+} from './example';
+
 import {
   basicSnippet,
   basicFullCode,
-  mandatorySnippet,
-  mandatoryFullCode,
+  optionsSnippet,
+  optionsFullCode,
+  searchableSnippet,
+  searchableFullCode,
+  maxSelectionSnippet,
+  maxSelectionFullCode,
+  requiredSnippet,
+  requiredFullCode,
+  errorMessageSnippet,
+  errorMessageFullCode,
+  disabledSnippet,
+  disabledFullCode,
+  gridSnippet,
+  gridFullCode,
+  styleSnippet,
+  styleFullCode,
+  labelStyleSnippet,
+  labelStyleFullCode,
   fullExampleSnippet,
-  fullExampleCode,
-} from './snippetCode';
+  fullExampleCode
+} from './codeExample';
 
 import { propsData } from './props';
 import LivePreview from '../../../components/LivePreview/LivePreview';
@@ -35,12 +66,14 @@ function MultiSelect() {
         description={overviewContent.description}
         details={overviewContent.details}
       />
-
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="basic-example" title="Basic Example">
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
         <Typography>
-          MultiSelect is rendered automatically when the field type is set to
+          MultiSelect Fields are rendered when the field type is set to
           <Typography
             component="span"
             sx={{
@@ -54,14 +87,26 @@ function MultiSelect() {
           .
         </Typography>
 
-
         <LivePreview>
           <Box sx={{ width: '100%', maxWidth: 450 }}>
             <Form data={basicExampleData} />
           </Box>
         </LivePreview>
 
-        <CodeBlock language="jsx" snippet={basicSnippet} fullCode={basicFullCode} />
+        <CodeBlock
+          language="jsx"
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
+        />
+
+        <PropertyExample
+          title="options"
+          description="Defines the list of selectable values displayed in the dropdown."
+          snippet={optionsSnippet}
+          fullCode={optionsFullCode}
+          note="The user can select multiple options from the available choices."
+        >
+        </PropertyExample>
 
         <InfoCallout>
           Like all Form Library fields, MultiSelect Fields support validation,
@@ -69,155 +114,186 @@ function MultiSelect() {
           disabled states, and conditional rendering.
         </InfoCallout>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="properties"
-        title="Properties"
+        title="Selection Properties"
+      >
+        <PropertyExample
+          title="searchable"
+          description="Enables a search box to filter the available options."
+          previewData={searchableExampleData}
+          snippet={searchableSnippet}
+          fullCode={searchableFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="maxSelection"
+          description="Limits the maximum number of values the user can select."
+          previewData={maxSelectionExampleData}
+          snippet={maxSelectionSnippet}
+          fullCode={maxSelectionFullCode}
+          note='The user can select up to 2 skills only.'
+        >
+        </PropertyExample>
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="validation"
+        title="Validation Properties"
       >
         <PropertyExample
           title="required"
-          description="Marks the number field as mandatory."
-          // previewData={requiredExampleData}
-          // snippet={requiredSnippet}
-          // fullCode={requiredFullCode}
+          description="Marks the multiSelect field as mandatory."
+          previewData={requiredExampleData}
+          snippet={requiredSnippet}
+          fullCode={requiredFullCode}
           note='Default validation message: This is a required field.'
         >
         </PropertyExample>
         <Divider sx={{ my: 2 }} />
-      </ContentSection>
-
-      <ContentSection id="mandatory" title="These fields are mandatory">
-        <Typography sx={{ mb: 2 }}>
-          For MultiSelect the mandatory properties are:
-        </Typography>
-
-        <Box component="ul" sx={{ pl: 3, mb: 2 }}>
-          <li>label</li>
-          <li>name</li>
-          <li>type</li>
-          <li>options</li>
-        </Box>
 
         <PropertyExample
-          title="Required definition"
-          description="Minimum configuration needed to render a MultiSelect field."
-          previewData={mandatoryExampleData}
-          snippet={mandatorySnippet}
-          fullCode={mandatoryFullCode}
-        />
-      </ContentSection>
+          title="errorMessage"
+          description="Customize the validation message displayed when no option is selected."
+          previewData={errorMessageExampleData}
+          snippet={errorMessageSnippet}
+          fullCode={errorMessageFullCode}
+          note='Example: Please select at least one skill.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
+        <PropertyExample
+          title="disabled"
+          description="Display the multiSelect field while preventing selection changes."
+          previewData={disabledExampleData}
+          snippet={disabledSnippet}
+          fullCode={disabledFullCode}
+          note='The options remain visible but cannot be changed.'
+        >
+        </PropertyExample>
+
+      </ContentSection>
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="conditional-rendering" title="Conditional Rendering Support">
-        <Typography sx={{ mb: 2 }}>
-          MultiSelect can be used with ConditionalForm to display fields based on selected values.
-        </Typography>
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-        <CodeSection
-          title="Dependent field example"
-          snippet={`{
-  label:"Select Interests",
-  name:"interests",
-  type:"multiSelect",
-  options:[
-    "Coding",
-    "Design",
-    "Marketing"
-  ]
-}`}
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to the multiSelect field."
+          previewData={styleExampleData}
+          snippet={styleSnippet}
+          fullCode={styleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
-        <Box sx={{ height: 12 }} />
-
-        <CodeBlock
-          language="jsx"
-          snippet={`{
-  label:"Coding Experience",
-  name:"experience",
-  type:"text",
-
-  condition:{
-    logic:"AND",
-    rules:[
-      {
-        field:"interests",
-        operator:"includes",
-        value:"Coding"
-      }
-    ]
-  }
-}`}
+        <PropertyExample
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
+          snippet={labelStyleSnippet}
+          fullCode={labelStyleFullCode}
         />
-
 
         <InfoCallout>
-          The dependent field appears when the selected values contain the required option.
+          Field-level styles override global form styles.
         </InfoCallout>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="full-example" title="Full Example">
-        <Typography>
-          Create complete example: Profile form with Skills and Languages.
-        </Typography>
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
 
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 520 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates options, searchable, maxSelection, validation, and styling working together."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
           fullCode={fullExampleCode}
         />
-      </ContentSection>
 
+      </ContentSection>
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="properties" >
-        <PropsSection
-          id="supported-properties"
-          title="Supported Properties"
-          data={propsData}
-        />
-
-        <InfoCallout>
-          Refer users to Validation, Disabled Fields, Grid Layout, Form Styling, and ConditionalForm
-          documentation for deeper details.
-        </InfoCallout>
-      </ContentSection>
-
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="related-documentation" title="Related Documentation">
-        <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
           Components
         </Typography>
 
         <ChipGroup items={relatedDocs.components} />
 
-        <Typography variant="h6" sx={{ fontWeight: 600, mt: 4, mb: 2 }}>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
           Other Fields
         </Typography>
 
         <ChipGroup items={relatedDocs.fields} />
 
-        <Typography variant="h6" sx={{ fontWeight: 600, mt: 4, mb: 2 }}>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
           Advanced Features
         </Typography>
 
         <ChipGroup items={relatedDocs.features} />
       </ContentSection>
 
-      <ContentSection id="next-step" title="Next Step">
-        <InfoCallout>{nextStepContent.description}</InfoCallout>
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
       </ContentSection>
+
     </Box>
   );
 }

@@ -1,66 +1,56 @@
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
-
 import {
   PageHeader,
   ContentSection,
-  ContentBlock,
+  PropertyExample,
+  PropsSection,
   InfoCallout,
-  BulletList,
-  ChipGroup,
-  PropsTable
+  ChipGroup
 } from '../../../components/Customs';
-
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   overviewContent,
-  basicExampleContent,
-  propertiesContent,
-  stylingContent,
-  conditionalRenderingContent,
-  fullExampleContent,
-  relatedDocsContent
+  relatedDocs,
+  nextStepContent
 } from './content';
 
-import { example1Data, example5Data, example9Data } from './dateFieldData';
-
-import { propsData } from './props';
+import {
+  basicExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
+  disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  fullExampleData
+} from './example';
 
 import {
-  basicExampleSnippet,
-  basicExampleFullCode,
-
+  basicSnippet,
+  basicFullCode,
   requiredSnippet,
   requiredFullCode,
-
   errorMessageSnippet,
   errorMessageFullCode,
-
   disabledSnippet,
   disabledFullCode,
-
   gridSnippet,
   gridFullCode,
-
   styleSnippet,
   styleFullCode,
-
   labelStyleSnippet,
   labelStyleFullCode,
-
-  conditionalSnippet,
-  conditionalFullCode,
-
   fullExampleSnippet,
-  fullExampleFullCode
-} from './snippetCode';
+  fullExampleCode
+} from './codeExample';
 
-// import { fullExampleFullCode } from './fullCode';
+import { propsData } from './props';
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-const DateFieldPage = () => {
+function DateFieldPage() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
@@ -68,154 +58,200 @@ const DateFieldPage = () => {
         description={overviewContent.description}
         details={overviewContent.details}
       />
-
-      <InfoCallout sx={{ mb: 5 }}>{overviewContent.conclusion}</InfoCallout>
-
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          BASIC EXAMPLE
-      ========================================== */}
-
-      <ContentSection id="basic-example" title={basicExampleContent.title}>
-        <ContentBlock>
-          {basicExampleContent.description}
-        </ContentBlock>
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Date Fields are rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "date"
+          </Typography>
+          .
+        </Typography>
 
         <LivePreview>
           <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example1Data} />
+            <Form data={basicExampleData} />
           </Box>
         </LivePreview>
 
         <CodeBlock
           language="jsx"
-          snippet={basicExampleSnippet}
-          fullCode={basicExampleFullCode}
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>{basicExampleContent.conclusion}</InfoCallout>
-        </Box>
+        <InfoCallout>
+          Like all Form Library fields, Date Fields support validation,
+          responsive layouts, styling customization, initial values,
+          disabled states, and conditional rendering.
+        </InfoCallout>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
-
-      {/* ==========================================
-          PROPERTIES
-      ========================================== */}
-
-      <ContentSection id="properties" title={propertiesContent.title}>
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          required
-        </Typography>
-
-        <ContentBlock>{propertiesContent.required.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={requiredSnippet} fullCode={requiredFullCode} />
-        <InfoCallout sx={{ mt: 2 }}>Validation happens when the form is submitted. Refer users to Validation documentation for detailed behavior.</InfoCallout>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          errorMessage
-        </Typography>
-
-        <ContentBlock>{propertiesContent.errorMessage.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={errorMessageSnippet} fullCode={errorMessageFullCode} />
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          disabled
-        </Typography>
-
-        <ContentBlock>{propertiesContent.disabled.description}</ContentBlock>
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example5Data} />
-          </Box>
-        </LivePreview>
-        <CodeBlock language="jsx" snippet={disabledSnippet} fullCode={disabledFullCode} />
-        <InfoCallout sx={{ mt: 2 }}>The selected date remains visible but cannot be changed. Refer users to Disabled Fields documentation.</InfoCallout>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          grid
-        </Typography>
-
-        <ContentBlock>{propertiesContent.grid.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={gridSnippet} fullCode={gridFullCode} />
-        <InfoCallout sx={{ mt: 2 }}>{propertiesContent.grid.info}</InfoCallout>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          style
-        </Typography>
-
-        <ContentBlock>{propertiesContent.style.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={styleSnippet} fullCode={styleFullCode} />
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          labelStyle
-        </Typography>
-
-        <ContentBlock>{propertiesContent.labelStyle.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={labelStyleSnippet} fullCode={labelStyleFullCode} />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      {/* ==========================================
-          CONDITIONAL RENDERING SUPPORT
-      ========================================== */}
 
       <ContentSection
-        id="conditional-rendering"
-        title={conditionalRenderingContent.title}
+        id="properties"
+        title="Validation Properties"
       >
-        <ContentBlock>{conditionalRenderingContent.description}</ContentBlock>
-        <CodeBlock language="jsx" snippet={conditionalSnippet} fullCode={conditionalFullCode} />
-        <InfoCallout sx={{ mt: 2 }}>{conditionalRenderingContent.callout}</InfoCallout>
-      </ContentSection>
+        <PropertyExample
+          title="required"
+          description="Marks the date field as mandatory."
+          previewData={requiredExampleData}
+          snippet={requiredSnippet}
+          fullCode={requiredFullCode}
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
+        <PropertyExample
+          title="errorMessage"
+          description="Customize the validation message displayed when the field is empty."
+          previewData={errorMessageExampleData}
+          snippet={errorMessageSnippet}
+          fullCode={errorMessageFullCode}
+          note='Example: Please select a date.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="disabled"
+          description="Display the field while preventing modifications."
+          previewData={disabledExampleData}
+          snippet={disabledSnippet}
+          fullCode={disabledFullCode}
+        >
+        </PropertyExample>
+
+      </ContentSection>
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          FULL EXAMPLE
-      ========================================== */}
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="full-example" title={fullExampleContent.title}>
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example9Data} />
-          </Box>
-        </LivePreview>
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to the date field."
+          previewData={styleExampleData}
+          snippet={styleSnippet}
+          fullCode={styleFullCode}
+        />
+        <Divider sx={{ my: 2 }} />
 
-        <CodeBlock language="jsx" snippet={fullExampleSnippet} fullCode={fullExampleFullCode} />
+        <PropertyExample
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
+          snippet={labelStyleSnippet}
+          fullCode={labelStyleFullCode}
+        />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>{fullExampleContent.description}</InfoCallout>
-        </Box>
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          SUPPORTED PROPERTIES
-      ========================================== */}
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
 
-      <ContentSection id="supported-properties" title="Supported Properties">
-        <PropsTable data={propsData} />
+        <PropertyExample
+          description="This example demonstrates a complete form with various field types, including date fields with different configurations."
+          previewData={fullExampleData}
+          snippet={fullExampleSnippet}
+          fullCode={fullExampleCode}
+        />
+
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          RELATED DOCUMENTATION
-      ========================================== */}
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="related-documentation" title={relatedDocsContent.title}>
-        <ChipGroup title="Components" items={relatedDocsContent.components} />
-        <ChipGroup title="Features" items={relatedDocsContent.features} />
-        <ChipGroup title="Fields" items={relatedDocsContent.fields} />
+
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
+
+        <ChipGroup items={relatedDocs.components} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
       </ContentSection>
+
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
+      </ContentSection>
+
     </Box>
   );
-};
+}
 
 export default DateFieldPage;
 

@@ -144,6 +144,39 @@ export const labelStyleSnippet = `{
   }
 }`;
 
+export const gridSnippet = `{
+  label: "Description",
+  name: "description",
+  type: "textarea",
+
+  grid: {
+    md: 12,
+    xs: 12
+  }
+}`;
+
+export const gridFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Description",
+      name: "description",
+      type: "textarea",
+
+      grid: {
+        md: 12,
+        xs: 12
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
 export const labelStyleFullCode = `import { Form } from 'skemvora';
 
 
@@ -191,7 +224,7 @@ export const fullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const fullExampleFullCode = `import { Form } from 'skemvora';
+export const fullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {

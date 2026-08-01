@@ -1,22 +1,30 @@
-export const basicExampleSnippet = `const formData = [ 
- { 
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] 
- } 
+export const basicSnippet = `const formData = [
+  {
+    label: "Country",
+    name: "country",
+    type: "select",
+    options: [
+      "India",
+      "USA",
+      "Canada"
+    ]
+  }
 ];`;
 
-export const basicExampleFullCode = `import { Form } from 'skemvora';
+export const basicFullCode = `import { Form } from 'skemvora';
 
 
 function Example() {
   const formData = [
     {
-      label: "Country", 
-      name: "country", 
-      type: "select", 
-      options: [ "India", "USA", "Canada" ] 
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ]
     }
   ];
 
@@ -25,94 +33,164 @@ function Example() {
 
 export default Example;`;
 
-
 export const optionSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ]
 }`;
 
-export const optionFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-  }
-];`;
+export const optionFullCode = `import { Form } from 'skemvora';
 
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ]
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const requiredSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
+
   required: true
 }`;
 
-export const requiredFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-    required: true
-  }
-];`;
+export const requiredFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      required: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const errorMessageSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
+
   required: true,
+
   errorMessage: "Please select your country."
 }`;
 
-export const errorMessageFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-    required: true,
-    errorMessage: "Please select your country."
-  }
-];`;
+export const errorMessageFullCode = `import { Form } from 'skemvora';
 
 
-export const valueFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-  }
-];`;
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      required: true,
+      errorMessage: "Please select your country."
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const disabledSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
+
   disabled: true
 }`;
 
-export const disabledFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-    disabled: true
-  }
-];`;
+export const disabledFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      disabled: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const gridSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
 
   grid: {
     md: 12,
@@ -120,25 +198,42 @@ export const gridSnippet = `{
   }
 }`;
 
-export const gridFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+export const gridFullCode = `import { Form } from 'skemvora';
 
-    grid: {
-      md: 12,
-      xs: 12
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      grid: {
+        md: 12,
+        xs: 12
+      }
     }
-  }
-];`;
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const styleSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
 
   style: {
     borderColor: "#1976d2",
@@ -146,25 +241,42 @@ export const styleSnippet = `{
   }
 }`;
 
-export const styleFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+export const styleFullCode = `import { Form } from 'skemvora';
 
-    style: {
-      borderColor: "#1976d2",
-      borderRadius: "8px"
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      style: {
+        borderColor: "#1976d2",
+        borderRadius: "8px"
+      }
     }
-  }
-];`;
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const labelStyleSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
 
   labelStyle: {
     color: "#1976d2",
@@ -172,25 +284,42 @@ export const labelStyleSnippet = `{
   }
 }`;
 
-export const labelStyleFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+export const labelStyleFullCode = `import { Form } from 'skemvora';
 
-    labelStyle: {
-      color: "#1976d2",
-      fontWeight: "600"
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      labelStyle: {
+        color: "#1976d2",
+        fontWeight: "600"
+      }
     }
-  }
-];`;
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const fieldStylingSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
 
   style: {
     borderRadius: "10px",
@@ -198,25 +327,42 @@ export const fieldStylingSnippet = `{
   }
 }`;
 
-export const fieldStylingFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+export const fieldStylingFullCode = `import { Form } from 'skemvora';
 
-    style: {
-      borderRadius: "10px",
-      padding: "12px"
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      style: {
+        borderRadius: "10px",
+        padding: "12px"
+      }
     }
-  }
-];`;
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const labelStylingSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
 
   labelStyle: {
     color: "#1565c0",
@@ -224,64 +370,120 @@ export const labelStylingSnippet = `{
   }
 }`;
 
-export const labelStylingFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+export const labelStylingFullCode = `import { Form } from 'skemvora';
 
-    labelStyle: {
-      color: "#1565c0",
-      fontWeight: "bold"
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      labelStyle: {
+        color: "#1565c0",
+        fontWeight: "bold"
+      }
     }
-  }
-];`;
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const validationSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
+
   required: true
 }`;
 
-export const validationFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-    required: true
-  }
-];`;
+export const validationFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      required: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const customValidationSnippet = `{
-  label: "Country", 
-  name: "country", 
-  type: "select", 
-  options: [ "India", "USA", "Canada" ] ,
+  label: "Country",
+  name: "country",
+  type: "select",
+
+  options: [
+    "India",
+    "USA",
+    "Canada"
+  ],
+
   required: true,
+
   errorMessage: "Country is required."
 }`;
 
-export const customValidationFullCode = `const formData = [
-  {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
-    required: true,
-    errorMessage: "Country is required."
-  }
-];`;
+export const customValidationFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
+      required: true,
+      errorMessage: "Country is required."
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const fullExampleSnippet = `const formData = [
   {
-    label: "Country", 
-    name: "country", 
-    type: "select", 
-    options: [ "India", "USA", "Canada" ] ,
+    label: "Country",
+    name: "country",
+    type: "select",
+
+    options: [
+      "India",
+      "USA",
+      "Canada"
+    ],
 
     required: true,
 
@@ -302,16 +504,21 @@ export const fullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const fullExampleFullCode = `import { Form } from 'skemvora';
+export const fullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {
   const formData = [
     {
-      label: "Country", 
-      name: "country", 
-      type: "select", 
-      options: [ "India", "USA", "Canada" ] ,
+      label: "Country",
+      name: "country",
+      type: "select",
+
+      options: [
+        "India",
+        "USA",
+        "Canada"
+      ],
 
       required: true,
 
@@ -336,3 +543,4 @@ function Example() {
 }
 
 export default Example;`;
+

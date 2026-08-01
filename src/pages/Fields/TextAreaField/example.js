@@ -58,6 +58,18 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const gridExampleData = [
+  {
+    label: 'Description',
+    name: 'description',
+    type: 'textarea',
+    grid: {
+      md: 12,
+      xs: 12
+    }
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Additional Details',

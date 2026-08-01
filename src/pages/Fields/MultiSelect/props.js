@@ -15,7 +15,7 @@ export const propsData = [
     property: 'type',
     type: 'string',
     required: 'Yes',
-    description: 'Must be "multiselect"'
+    description: 'Must be "multiSelect"'
   },
   {
     property: 'options',

@@ -1,18 +1,6 @@
 import React from 'react';
-import {
-  Box,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableRow,
-  Typography
-} from '@mui/material';
+import { Box, Divider, Typography } from '@mui/material';
 import { ConditionalForm } from 'skemvora';
-
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   PageHeader,
@@ -21,9 +9,13 @@ import {
   BulletList,
   InfoCallout,
   ChipGroup,
-  FeatureCard,
-  PropsTable
+  PropsSection,
+  PropertyExample,
+  FeatureCard
 } from '../../../components/Customs';
+
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   overviewContent,
@@ -39,14 +31,21 @@ import {
   multipleCheckboxContent,
   gridContent,
   validationContent,
+  initialValuesContent,
   combineFeaturesContent,
   bestPracticesContent,
-  nextStepsContent
+  relatedDocs,
+  nextStepContent
 } from './content';
 
 import {
   basicConditionalFormData,
-  checkboxConditionalFormData
+  checkboxConditionalFormData,
+  andLogicFormData,
+  orLogicFormData,
+  gridConditionalFormData,
+  validationConditionalFormData,
+  initialValuesConditionalFormData
 } from './example';
 
 import {
@@ -71,11 +70,14 @@ import {
   gridLayoutSnippet,
   gridLayoutFullCode,
   validationSnippet,
-  validationFullCode
+  validationFullCode,
+  initialValueSnippet,
+  initialValueFullCode
 } from './codeExample';
 
 import {
   propsData,
+  conditionPropertiesData,
   operatorsData
 } from './props';
 
@@ -85,7 +87,7 @@ const ConditionalFormComponent = () => {
       sx={{
         maxWidth: 1000,
         mx: 'auto',
-        pb: 10
+        pb: 8
       }}
     >
       <PageHeader
@@ -94,9 +96,7 @@ const ConditionalFormComponent = () => {
         details={overviewContent.details}
       />
 
-      <ContentBlock>
-        {overviewContent.conclusion}
-      </ContentBlock>
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           WHY USE CONDITIONAL FORM
@@ -110,14 +110,24 @@ const ConditionalFormComponent = () => {
           {whyUseContent.description}
         </ContentBlock>
 
-        {whyUseContent.scenarios.map((item) => (
-          <FeatureCard
-            key={item.title}
-            title={item.title}
-            description={item.description}
-          />
-        ))}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 3
+          }}
+        >
+          {whyUseContent.scenarios.map((item) => (
+            <FeatureCard
+              key={item.title}
+              title={item.title}
+              description={item.description}
+            />
+          ))}
+        </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           IMPORT
@@ -127,12 +137,18 @@ const ConditionalFormComponent = () => {
         id="import"
         title={importContent.title}
       >
+        <ContentBlock>
+          {importContent.description}
+        </ContentBlock>
+
         <CodeBlock
           language="jsx"
           snippet={importSnippet}
           fullCode={importFullCode}
         />
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           BASIC EXAMPLE
@@ -146,53 +162,29 @@ const ConditionalFormComponent = () => {
           {basicExampleContent.description}
         </ContentBlock>
 
-        <Typography
-          variant="h6"
-          sx={{
-            mb: 2,
-            fontWeight: 600
-          }}
-        >
-          Live Preview
-        </Typography>
-
         <LivePreview>
           <Box
             sx={{
               width: '100%',
-              maxWidth: 500
+              maxWidth: 450
             }}
           >
-            <ConditionalForm
-              data={basicConditionalFormData}
-            />
+            <ConditionalForm data={basicConditionalFormData} />
           </Box>
         </LivePreview>
 
-        <Box sx={{ mt: 4 }}>
-          <Typography
-            variant="h6"
-            sx={{
-              mb: 2,
-              fontWeight: 600
-            }}
-          >
-            Code Example
-          </Typography>
+        <CodeBlock
+          language="jsx"
+          snippet={basicExampleSnippet}
+          fullCode={basicExampleFullCode}
+        />
 
-          <CodeBlock
-            language="jsx"
-            snippet={basicExampleSnippet}
-            fullCode={basicExampleFullCode}
-          />
-        </Box>
-
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {basicExampleContent.result}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {basicExampleContent.result}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           UNDERSTANDING CONDITIONS
@@ -212,29 +204,21 @@ const ConditionalFormComponent = () => {
           fullCode={conditionStructureFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {conditionsContent.conclusion}
-          </InfoCallout>
-        </Box>
-      </ContentSection>
-
-      {/* ==========================================
-          CONDITION STRUCTURE
-      ========================================== */}
-
-      <ContentSection
-        id="condition-structure"
-        title={conditionStructureContent.title}
-      >
-        <ContentBlock>
-          A condition contains two primary parts:
-        </ContentBlock>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 3,
+            mb: 2
+          }}
+        >
+          Condition Parts
+        </Typography>
 
         <BulletList
           items={[
-            'Logic',
-            'Rules'
+            'logic — How the rules are combined.',
+            'rules — The individual comparisons that are evaluated.'
           ]}
         />
 
@@ -242,8 +226,8 @@ const ConditionalFormComponent = () => {
           <Typography
             variant="h6"
             sx={{
-              mb: 2,
-              fontWeight: 600
+              fontWeight: 600,
+              mb: 2
             }}
           >
             Example Rule
@@ -255,45 +239,96 @@ const ConditionalFormComponent = () => {
             fullCode={singleRuleFullCode}
           />
         </Box>
+
+        <InfoCallout>
+          {conditionsContent.conclusion}
+        </InfoCallout>
       </ContentSection>
 
+      <Divider sx={{ my: 2 }} />
+
       {/* ==========================================
-          OPERATORS
+          SUPPORTED OPERATORS
       ========================================== */}
 
       <ContentSection
         id="supported-operators"
         title={operatorsContent.title}
       >
-        <TableContainer
-          component={Paper}
-          variant="outlined"
-        >
-          <Table>
-            <TableBody>
-              {operatorsData.map((row) => (
-                <TableRow
-                  key={row.operator}
-                >
-                  <TableCell
-                    sx={{
-                      width: 180,
-                      fontFamily: 'monospace',
-                      fontWeight: 600
-                    }}
-                  >
-                    {row.operator}
-                  </TableCell>
+        <ContentBlock>
+          {operatorsContent.description}
+        </ContentBlock>
 
-                  <TableCell>
-                    {row.description}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+        <Box
+          component="table"
+          sx={{
+            width: '100%',
+            borderCollapse: 'collapse',
+            fontFamily: 'inherit'
+          }}
+        >
+          <thead>
+            <tr>
+              <Typography
+                component="th"
+                sx={{
+                  textAlign: 'left',
+                  p: 2,
+                  borderBottom: 2,
+                  borderColor: 'divider',
+                  fontWeight: 700
+                }}
+              >
+                Operator
+              </Typography>
+              <Typography
+                component="th"
+                sx={{
+                  textAlign: 'left',
+                  p: 2,
+                  borderBottom: 2,
+                  borderColor: 'divider',
+                  fontWeight: 700
+                }}
+              >
+                Description
+              </Typography>
+            </tr>
+          </thead>
+          <tbody>
+            {operatorsData.map((row) => (
+              <tr key={row.operator}>
+                <Typography
+                  component="td"
+                  sx={{
+                    p: 2,
+                    borderBottom: 1,
+                    borderColor: 'divider',
+                    fontFamily: 'monospace',
+                    color: 'primary.main',
+                    fontWeight: 600,
+                    width: '35%'
+                  }}
+                >
+                  {row.operator}
+                </Typography>
+                <Typography
+                  component="td"
+                  sx={{
+                    p: 2,
+                    borderBottom: 1,
+                    borderColor: 'divider'
+                  }}
+                >
+                  {row.description}
+                </Typography>
+              </tr>
+            ))}
+          </tbody>
+        </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           AND LOGIC
@@ -307,18 +342,21 @@ const ConditionalFormComponent = () => {
           {andLogicContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="AND Logic Preview"
+          description="The Company Name field appears only when both conditions are satisfied."
+          previewData={andLogicFormData}
           snippet={andLogicSnippet}
           fullCode={andLogicFullCode}
+          previewWidth="450px"
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {andLogicContent.result}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {andLogicContent.result}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           OR LOGIC
@@ -332,18 +370,21 @@ const ConditionalFormComponent = () => {
           {orLogicContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="OR Logic Preview"
+          description="The occupation details field appears when either condition is satisfied."
+          previewData={orLogicFormData}
           snippet={orLogicSnippet}
           fullCode={orLogicFullCode}
+          previewWidth="450px"
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {orLogicContent.result}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {orLogicContent.result}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           CHECKBOX GROUP CONDITIONS
@@ -357,30 +398,18 @@ const ConditionalFormComponent = () => {
           {checkboxContent.description}
         </ContentBlock>
 
-        <Typography
-          variant="h6"
-          sx={{
-            mb: 2,
-            fontWeight: 600
-          }}
-        >
-          Live Preview
-        </Typography>
-
         <LivePreview>
           <Box
             sx={{
               width: '100%',
-              maxWidth: 500
+              maxWidth: 450
             }}
           >
-            <ConditionalForm
-              data={checkboxConditionalFormData}
-            />
+            <ConditionalForm data={checkboxConditionalFormData} />
           </Box>
         </LivePreview>
 
-        <Box sx={{ mt: 4 }}>
+        <Box sx={{ mt: 2 }}>
           <CodeBlock
             language="jsx"
             snippet={checkboxGroupFieldSnippet}
@@ -388,7 +417,7 @@ const ConditionalFormComponent = () => {
           />
         </Box>
 
-        <Box sx={{ mt: 3 }}>
+        <Box sx={{ mt: 2 }}>
           <CodeBlock
             language="jsx"
             snippet={checkboxConditionSnippet}
@@ -396,6 +425,8 @@ const ConditionalFormComponent = () => {
           />
         </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           MULTIPLE CHECKBOX CONDITIONS
@@ -415,12 +446,12 @@ const ConditionalFormComponent = () => {
           fullCode={multipleCheckboxFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {multipleCheckboxContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {multipleCheckboxContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           GRID LAYOUT
@@ -434,18 +465,21 @@ const ConditionalFormComponent = () => {
           {gridContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="Responsive Conditional Layout"
+          description="Conditional fields can participate in responsive grid layouts alongside other fields."
+          previewData={gridConditionalFormData}
           snippet={gridLayoutSnippet}
           fullCode={gridLayoutFullCode}
+          previewWidth="100%"
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {gridContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {gridContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           VALIDATION
@@ -459,20 +493,52 @@ const ConditionalFormComponent = () => {
           {validationContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="Conditional Required Field"
+          description="The Company Name field is required only when it becomes visible."
+          previewData={validationConditionalFormData}
           snippet={validationSnippet}
           fullCode={validationFullCode}
+          previewWidth="450px"
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {validationContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {validationContent.conclusion}
+        </InfoCallout>
       </ContentSection>
 
-            {/* ==========================================
+      <Divider sx={{ my: 2 }} />
+
+      {/* ==========================================
+          INITIAL VALUES
+      ========================================== */}
+
+      <ContentSection
+        id="initial-values"
+        title={initialValuesContent.title}
+      >
+        <ContentBlock>
+          {initialValuesContent.description}
+        </ContentBlock>
+
+        <PropertyExample
+          title="Pre-filling Conditional Fields"
+          description="Pass initialValues that already satisfy the condition to reveal the field on load."
+          previewData={initialValuesConditionalFormData}
+          snippet={initialValueSnippet}
+          fullCode={initialValueFullCode}
+          previewWidth="450px"
+          note="Populate the radio with Yes in initialValues to make the Company Name field visible on load. The default preview above shows the field hidden until the user selects Yes."
+        />
+
+        <InfoCallout>
+          {initialValuesContent.conclusion}
+        </InfoCallout>
+      </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
+
+      {/* ==========================================
           COMBINING FEATURES
       ========================================== */}
 
@@ -481,12 +547,10 @@ const ConditionalFormComponent = () => {
         title={combineFeaturesContent.title}
       >
         <ContentBlock>
-          ConditionalForm works seamlessly with several advanced features available throughout Form Library.
+          {combineFeaturesContent.description}
         </ContentBlock>
 
-        <ChipGroup
-          items={combineFeaturesContent.features}
-        />
+        <ChipGroup items={combineFeaturesContent.features} />
 
         <Box sx={{ mt: 4 }}>
           <Typography
@@ -511,20 +575,39 @@ const ConditionalFormComponent = () => {
         </Box>
       </ContentSection>
 
+      <Divider sx={{ my: 2 }} />
+
+      {/* ==========================================
+          CONDITION STRUCTURE
+      ========================================== */}
+
+      <ContentSection
+        id="condition-structure"
+        title={conditionStructureContent.title}
+      >
+        <ContentBlock>
+          {conditionStructureContent.description}
+        </ContentBlock>
+
+        <PropsSection
+          title="Condition Properties"
+          data={conditionPropertiesData}
+        />
+      </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
+
       {/* ==========================================
           CONDITIONAL FORM PROPERTIES
       ========================================== */}
 
-      <ContentSection
+      <PropsSection
         id="conditional-form-properties"
         title="ConditionalForm Properties"
-      >
-        <ContentBlock>
-          The ConditionalForm component accepts the following props.
-        </ContentBlock>
+        data={propsData}
+      />
 
-        <PropsTable data={propsData} />
-      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           BEST PRACTICES
@@ -551,31 +634,72 @@ const ConditionalFormComponent = () => {
         </Box>
       </ContentSection>
 
+      <Divider sx={{ my: 2 }} />
+
       {/* ==========================================
-          NEXT STEPS
+          RELATED DOCUMENTATION
       ========================================== */}
 
       <ContentSection
-        id="next-steps"
-        title={nextStepsContent.title}
+        id="related-documentation"
+        title="Related Documentation"
       >
-        <ContentBlock>
-          Now that you understand conditional rendering, explore other advanced capabilities available in Form Library.
-        </ContentBlock>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
 
-        <ChipGroup
-          title="Features"
-          items={nextStepsContent.features}
-        />
+        <ChipGroup items={relatedDocs.components} />
 
-        <Box sx={{ mt: 4 }}>
-          <InfoCallout>
-            {nextStepsContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
+
+      {/* ==========================================
+          NEXT STEP
+      ========================================== */}
+
+      <ContentSection
+        id="next-step"
+        title={nextStepContent.title}
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
       </ContentSection>
     </Box>
   );
 };
 
 export default ConditionalFormComponent;
+

@@ -1,25 +1,19 @@
-import { Box, Divider } from '@mui/material';
+import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
-
 
 import {
   PageHeader,
   ContentSection,
-  ContentBlock,
-  InfoCallout,
-  BulletList,
   PropertyExample,
   PropsSection,
+  InfoCallout,
   ChipGroup
 } from '../../../components/Customs';
 
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
-
 import {
   overviewContent,
-  commonUseCases,
   relatedDocs,
+  nextStepContent
 } from './content';
 
 import {
@@ -27,6 +21,9 @@ import {
   requiredExampleData,
   errorMessageExampleData,
   disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
   fullExampleData
 } from './example';
 
@@ -48,12 +45,14 @@ import {
   radioLabelStyleSnippet,
   radioLabelStyleFullCode,
   radioFullExampleSnippet,
-  radioFullExampleFullCode
+  radioFullExampleCode
 } from './codeExample';
 
 import { propsData } from './props';
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-const RadioGroup = () => {
+function RadioGroupField() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
@@ -63,17 +62,27 @@ const RadioGroup = () => {
       />
       <Divider sx={{ my: 2 }} />
 
-
       <ContentSection
         id="basic-example"
-        title="Basic Example"
+        title="Basic Example (Mandatory Properties)"
       >
-        <ContentBlock>
+        <Typography>
           Radio Group Fields are rendered when the field type is set to
-          {' '}<strong>"radio"</strong>.
-        </ContentBlock>
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "radio"
+          </Typography>
+          .
+        </Typography>
+
         <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
+          <Box sx={{ width: '100%', maxWidth: 500 }}>
             <Form data={basicExampleData} />
           </Box>
         </LivePreview>
@@ -83,348 +92,97 @@ const RadioGroup = () => {
           snippet={radioBasicSnippet}
           fullCode={radioBasicFullCode}
         />
+
+        <PropertyExample
+          title="options"
+          description="Defines the available choices displayed inside the radio group."
+          snippet={radioOptionsSnippet}
+          fullCode={radioOptionsFullCode}
+          note="The user can select only one option from the available choices."
+        >
+        </PropertyExample>
+
         <InfoCallout>
-          Like all Form Library fields, Radio Groups support validation,
-          responsive layouts, styling customization, disabled states,
-          and conditional rendering.
+          Like all Form Library fields, Radio Group Fields support validation,
+          responsive layouts, styling customization, disabled states, and
+          conditional rendering.
         </InfoCallout>
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="properties"
-        title="Properties"
+        title="Validation Properties"
       >
         <PropertyExample
-          title="options"
-          description="Defines the available choices displayed inside the radio group."
-          snippet={radioOptionsSnippet}
-          fullCode={radioOptionsFullCode}
-          noet='The user can select only one option from the available choices.'
-        >
-
-        </PropertyExample>
-
-        <PropertyExample
           title="required"
-          description="Marks the radio group as mandatory."
+          description="Marks the radio group field as mandatory."
+          previewData={requiredExampleData}
           snippet={radioRequiredSnippet}
           fullCode={radioRequiredFullCode}
-          note="This is a required field."
+          note='Default validation message: This is a required field.'
         >
-          <LivePreview>
-            <Box sx={{ width: '100%', maxWidth: 500 }}>
-              <Form data={requiredExampleData} />
-            </Box>
-          </LivePreview>
         </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="errorMessage"
           description="Customize the validation message displayed when no option is selected."
+          previewData={errorMessageExampleData}
           snippet={radioErrorMessageSnippet}
           fullCode={radioErrorMessageFullCode}
-          note="Please select an option."
+          note='Example: Please select an option.'
         >
-          <LivePreview>
-            <Box sx={{ width: '100%', maxWidth: 500 }}>
-              <Form data={errorMessageExampleData} />
-            </Box>
-          </LivePreview>
         </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="disabled"
           description="Display the radio group while preventing selection changes."
+          previewData={disabledExampleData}
           snippet={radioDisabledSnippet}
           fullCode={radioDisabledFullCode}
           note='The options remain visible but cannot be changed.'
         >
-          <LivePreview>
-            <Box sx={{ width: '100%', maxWidth: 500 }}>
-              <Form data={disabledExampleData} />
-            </Box>
-          </LivePreview>
         </PropertyExample>
 
-        <PropertyExample
-          title="grid"
-          description="Control how the field is displayed within responsive layouts."
-          snippet={radioGridSnippet}
-          fullCode={radioGridFullCode}
-          note='Radio Group Fields fully support Form Library&apos;s responsive grid system.
-            If xs is not provided, Form Library automatically treats it as xs: 12.'
-        >
-        </PropertyExample>
-
-        <PropertyExample
-          title="style"
-          description="Apply custom styling directly to the radio group field."
-          snippet={radioStyleSnippet}
-          fullCode={radioStyleFullCode}
-          note='Use this when a specific Radio Group requires custom styling.'
-        >
-        </PropertyExample>
-
-        <PropertyExample
-          title="labelStyle"
-          description="Apply styling to the field label."
-          snippet={radioLabelStyleSnippet}
-          fullCode={radioLabelStyleFullCode}
-        />
       </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-
-      <ContentSection
-        id="radio-selection-behavior"
-        title="Radio Selection Behavior"
-      >
-        <ContentBlock>
-          Radio Groups allow only one option to be selected at a time.
-        </ContentBlock>
-
-        <InfoCallout>
-          ○ Yes
-          <br />
-          ● No
-        </InfoCallout>
-
-        <ContentBlock>
-          Selecting another option automatically removes the previous selection.
-        </ContentBlock>
-
-        <ContentBlock>
-          This makes Radio Groups suitable for single-choice decisions.
-        </ContentBlock>
-      </ContentSection>
-
-      <ContentSection
-        id="conditional-rendering-support"
-        title="Conditional Rendering Support"
-      >
-        <ContentBlock>
-          Radio Group fields can be used with ConditionalForm to display other
-          fields based on the selected value.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={`{
-  label: "Are you employed?",
-  name: "employed",
-  type: "radio",
-
-  options: [
-    "Yes",
-    "No"
-  ]
-}`}
-          fullCode={`{
-  label: "Are you employed?",
-  name: "employed",
-  type: "radio",
-
-  options: [
-    "Yes",
-    "No"
-  ]
-}`}
-        />
-
-        <ContentBlock>
-          A dependent field can be displayed when:
-        </ContentBlock>
-
-        <InfoCallout>
-          employed === "Yes"
-        </InfoCallout>
-
-        <ContentBlock>
-          This allows dynamic forms where fields appear based on user selections.
-        </ContentBlock>
-      </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="styling"
-        title="Styling"
+        title="Styling Properties"
       >
-        <ContentBlock>
-          Radio Group Fields support both field-level styling and global styling.
-        </ContentBlock>
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={radioGridSnippet}
+          fullCode={radioGridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
-          title="Field Styling Example"
-          snippet={`{
-  label: "Select Option",
-  name: "option",
-  type: "radio",
-
-  options: [
-    "A",
-    "B"
-  ],
-
-  style: {
-    marginTop: "10px"
-  }
-}`}
-          fullCode={`import { Form } from 'skemvora';
-
-
-function Example() {
-  const formData = [
-    {
-      label: "Select Option",
-      name: "option",
-      type: "radio",
-      options: ["A", "B"],
-      style: {
-        marginTop: "10px"
-      }
-    }
-  ];
-
-  return <Form data={formData} />;
-}
-
-export default Example;`}
+          title="style"
+          description="Apply custom styling directly to the radio group field."
+          previewData={styleExampleData}
+          snippet={radioStyleSnippet}
+          fullCode={radioStyleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
-          title="Label Styling Example"
-          snippet={`{
-  label: "Select Option",
-  name: "option",
-  type: "radio",
-
-  options: [
-    "A",
-    "B"
-  ],
-
-  labelStyle: {
-    color: "#1565c0",
-    fontWeight: "bold"
-  }
-}`}
-          fullCode={`import { Form } from 'skemvora';
-
-
-function Example() {
-  const formData = [
-    {
-      label: "Select Option",
-      name: "option",
-      type: "radio",
-      options: ["A", "B"],
-      labelStyle: {
-        color: "#1565c0",
-        fontWeight: "bold"
-      }
-    }
-  ];
-
-  return <Form data={formData} />;
-}
-
-export default Example;`}
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
+          snippet={radioLabelStyleSnippet}
+          fullCode={radioLabelStyleFullCode}
         />
 
         <InfoCallout>
           Field-level styles override global form styles.
         </InfoCallout>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection
-        id="validation"
-        title="Validation"
-      >
-        <ContentBlock>
-          Radio Groups support Form Library&apos;s built-in validation system.
-        </ContentBlock>
-
-        <PropertyExample
-          title="Required Validation"
-          snippet={`{
-  label: "Select Plan",
-  name: "plan",
-  type: "radio",
-
-  options: [
-    "Basic",
-    "Premium"
-  ],
-
-  required: true
-}`}
-          fullCode={`import { Form } from 'skemvora';
-
-
-function Example() {
-  const formData = [
-    {
-      label: "Select Plan",
-      name: "plan",
-      type: "radio",
-      options: ["Basic", "Premium"],
-      required: true
-    }
-  ];
-
-  return <Form data={formData} />;
-}
-
-export default Example;`}
-        />
-
-        <InfoCallout>
-          If the user does not select any option, validation prevents form submission.
-        </InfoCallout>
-        <Box sx={{ mb: 5 }}></Box>
-
-        <PropertyExample
-          title="Custom Validation Message"
-          snippet={`{
-  label: "Select Plan",
-  name: "plan",
-  type: "radio",
-
-  options: [
-    "Basic",
-    "Premium"
-  ],
-
-  required: true,
-
-  errorMessage: "Please select a plan."
-}`}
-          fullCode={`import { Form } from 'skemvora';
-
-
-function Example() {
-  const formData = [
-    {
-      label: "Select Plan",
-      name: "plan",
-      type: "radio",
-      options: ["Basic", "Premium"],
-      required: true,
-      errorMessage: "Please select a plan."
-    }
-  ];
-
-  return <Form data={formData} />;
-}
-
-export default Example;`}
-          note="Please select a plan."
-        />
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 
@@ -432,46 +190,66 @@ export default Example;`}
         id="full-example"
         title="Full Example"
       >
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 500 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates options, validation, styling, and responsive layouts working together."
+          previewData={fullExampleData}
           snippet={radioFullExampleSnippet}
-          fullCode={radioFullExampleFullCode}
+          fullCode={radioFullExampleCode}
         />
 
-        <InfoCallout>
-          This example demonstrates options, validation, styling, and responsive
-          layouts working together.
-        </InfoCallout>
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 
-      <PropsSection data={propsData} />
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
       <Divider sx={{ my: 2 }} />
+
 
       <ContentSection
         id="related-documentation"
-        title={relatedDocs.title}
+        title="Related Documentation"
       >
-        <ChipGroup
-          title="Components"
-          items={relatedDocs.components}
-        />
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
 
-        <ChipGroup
-          title="Other Fields"
-          items={relatedDocs.fields}
-        />
+        <ChipGroup items={relatedDocs.components} />
 
-        <ChipGroup
-          title="Advanced Features"
-          items={relatedDocs.features}
-        />
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
       </ContentSection>
 
       <ContentSection
@@ -479,12 +257,13 @@ export default Example;`}
         title="Next Step"
       >
         <InfoCallout>
-          Continue to the Checkbox Group documentation to learn how Form Library
-          handles multiple selections and group-based inputs.
+          {nextStepContent.description}
         </InfoCallout>
       </ContentSection>
+
     </Box>
   );
-};
+}
 
-export default RadioGroup;
+export default RadioGroupField;
+

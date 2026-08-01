@@ -1,254 +1,257 @@
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
-
 import {
-    PageHeader,
-    ContentSection,
-    ContentBlock,
-    InfoCallout,
-    ChipGroup,
-    PropsTable,
+  PageHeader,
+  ContentSection,
+  PropertyExample,
+  PropsSection,
+  InfoCallout,
+  ChipGroup
 } from '../../../components/Customs';
 
+import {
+  overviewContent,
+  relatedDocs,
+  nextStepContent
+} from './content';
+
+import {
+  basicExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
+  disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  fullExampleData
+} from './example';
+
+import {
+  basicSnippet,
+  basicFullCode,
+  requiredSnippet,
+  requiredFullCode,
+  errorMessageSnippet,
+  errorMessageFullCode,
+  disabledSnippet,
+  disabledFullCode,
+  gridSnippet,
+  gridFullCode,
+  styleSnippet,
+  styleFullCode,
+  labelStyleSnippet,
+  labelStyleFullCode,
+  fullExampleSnippet,
+  fullExampleCode
+} from './codeExample';
+
+import { propsData } from './propsData';
 import LivePreview from '../../../components/LivePreview/LivePreview';
 import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-import { basicExampleData, fullExampleData } from './checkboxData';
+function CheckboxField() {
+  return (
+    <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
+      <PageHeader
+        title={overviewContent.title}
+        description={overviewContent.description}
+        details={overviewContent.details}
+      />
+      <Divider sx={{ my: 2 }} />
 
-import {
-    basicExampleSnippet,
-    basicExampleFullCode,
-    requiredSnippet,
-    requiredFullCode,
-    errorMessageSnippet,
-    errorMessageFullCode,
-    disabledSnippet,
-    disabledFullCode,
-    gridSnippet,
-    gridFullCode,
-    styleSnippet,
-    styleFullCode,
-    labelStyleSnippet,
-    labelStyleFullCode,
-    conditionalSnippet,
-    conditionalFullCode,
-    fullExampleSnippet,
-    fullExampleFullCode
-} from './snippetCode';
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Checkbox Fields are rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "checkbox"
+          </Typography>
+          .
+        </Typography>
 
-import { checkboxPropsData } from './propsData';
+        <LivePreview>
+          <Box sx={{ width: '100%', maxWidth: 400 }}>
+            <Form data={basicExampleData} />
+          </Box>
+        </LivePreview>
 
-const CheckboxPage = () => {
-    return (
-        <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
-            <PageHeader
-                title="Checkbox"
-                description={
-                    'Checkbox allows users to select or confirm a single boolean value.'
-                }
-                details={
-                    'It is commonly used for options where users need to accept, enable, or confirm something.'
-                }
-            />
+        <CodeBlock
+          language="jsx"
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
+        />
 
-            <InfoCallout sx={{ mb: 5 }}>
-                Checkbox is rendered automatically when the field type is set to
-                {' '}
-                <strong>"checkbox"</strong>.
-                <br />
-                <br />
-                Checkbox supports:
-                <br />
-                - validation
-                <br />
-                - disabled state
-                <br />
-                - responsive layouts
-                <br />
-                - styling customization
-                <br />
-                - conditional rendering
-            </InfoCallout>
+        <InfoCallout>
+          Like all Form Library fields, Checkbox Fields support validation,
+          responsive layouts, styling customization, initial values,
+          disabled states, and conditional rendering.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-            <Divider sx={{ my: 2 }} />
-            {/* ==========================================
-          BASIC EXAMPLE
-      ========================================== */}
+      <ContentSection
+        id="properties"
+        title="Validation Properties"
+      >
+        <PropertyExample
+          title="required"
+          description="Marks the checkbox field as mandatory."
+          previewData={requiredExampleData}
+          snippet={requiredSnippet}
+          fullCode={requiredFullCode}
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-            <ContentSection id="basic-example" title="Basic Example">
-                <LivePreview>
-                    <Box sx={{ width: '100%', maxWidth: 400 }}>
-                        <Form data={basicExampleData} />
-                    </Box>
-                </LivePreview>
-                <CodeBlock language="jsx" snippet={basicExampleSnippet} fullCode={basicExampleFullCode} />
+        <PropertyExample
+          title="errorMessage"
+          description="Customize the validation message displayed when the field is unchecked."
+          previewData={errorMessageExampleData}
+          snippet={errorMessageSnippet}
+          fullCode={errorMessageFullCode}
+          note='Example: Please accept the terms.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-                <Box sx={{ mt: 3 }}>
-                    <InfoCallout>
-                        Checkbox is rendered automatically when <strong>type: "checkbox"</strong> is used.
-                    </InfoCallout>
-                </Box>
-            </ContentSection>
+        <PropertyExample
+          title="disabled"
+          description="Display the field while preventing modifications."
+          previewData={disabledExampleData}
+          snippet={disabledSnippet}
+          fullCode={disabledFullCode}
+        >
+        </PropertyExample>
 
-            <Divider sx={{ my: 2 }} />
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-            
-            {/* ==========================================
-          PROPERTIES
-      ========================================== */}
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-            <ContentSection id="properties" title="Properties">
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    required
-                </Typography>
-                <ContentBlock>
-                    Makes checkbox selection mandatory during validation.
-                    <br />
-                    Useful for cases like:
-                    <br />
-                    - accepting terms
-                    <br />
-                    - confirming agreements
-                    <br />
-                    <br />
-                    Validation happens when the form is submitted.
-                    <br />
-                    Refer users to Validation documentation for detailed behavior.
-                </ContentBlock>
-                <CodeBlock language="jsx" snippet={requiredSnippet} fullCode={requiredFullCode} />
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to the checkbox field."
+          previewData={styleExampleData}
+          snippet={styleSnippet}
+          fullCode={styleFullCode}
+        />
+        <Divider sx={{ my: 2 }} />
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    errorMessage
-                </Typography>
-                <ContentBlock>Customize validation error message.</ContentBlock>
-                <CodeBlock language="jsx" snippet={errorMessageSnippet} fullCode={errorMessageFullCode} />
+        <PropertyExample
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
+          snippet={labelStyleSnippet}
+          fullCode={labelStyleFullCode}
+        />
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    disabled
-                </Typography>
-                <ContentBlock>
-                    Disables checkbox interaction. The checkbox remains visible but the user cannot change its value.
-                    <br />
-                    Refer users to Disabled Fields documentation.
-                </ContentBlock>
-                <CodeBlock language="jsx" snippet={disabledSnippet} fullCode={disabledFullCode} />
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    grid
-                </Typography>
-                <ContentBlock>
-                    Controls responsive field layout.
-                    <br />
-                    - md controls desktop width
-                    <br />
-                    - xs controls mobile width
-                    <br />
-                    <br />
-                    If xs is not provided, Form Library automatically treats it as 12.
-                    <br />
-                    Refer users to Grid Layout documentation.
-                </ContentBlock>
-                <CodeBlock language="jsx" snippet={gridSnippet} fullCode={gridFullCode} />
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    style
-                </Typography>
-                <ContentBlock>Customize checkbox appearance.</ContentBlock>
-                <CodeBlock language="jsx" snippet={styleSnippet} fullCode={styleFullCode} />
+        <PropertyExample
+          description="This example demonstrates required validation and styling on a form."
+          previewData={fullExampleData}
+          snippet={fullExampleSnippet}
+          fullCode={fullExampleCode}
+        />
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    labelStyle
-                </Typography>
-                <ContentBlock>Customize checkbox label appearance.</ContentBlock>
-                <CodeBlock language="jsx" snippet={labelStyleSnippet} fullCode={labelStyleFullCode} />
-            </ContentSection>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-            <Divider sx={{ my: 2 }} />
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
 
-            {/* ==========================================
-          CONDITIONAL RENDERING SUPPORT
-      ========================================== */}
 
-            <ContentSection
-                id="conditional-rendering"
-                title="# Conditional Rendering Support"
-            >
-                <ContentBlock>
-                    Checkbox can be used with ConditionalForm to show or hide other fields based on its value.
-                </ContentBlock>
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
 
-                <CodeBlock language="jsx" snippet={conditionalSnippet} fullCode={conditionalFullCode} />
+        <ChipGroup items={relatedDocs.components} />
 
-                <InfoCallout sx={{ mt: 2 }}>
-                    The dependent field appears only when the checkbox is selected.
-                    <br />
-                    Refer users to ConditionalForm documentation.
-                </InfoCallout>
-            </ContentSection>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
 
-            <Divider sx={{ my: 2 }} />
+        <ChipGroup items={relatedDocs.fields} />
 
-            {/* ==========================================
-          FULL EXAMPLE
-      ========================================== */}
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
 
-            <ContentSection id="full-example" title="Full Example">
-                <LivePreview>
-                    <Box sx={{ width: '100%', maxWidth: 400 }}>
-                        <Form data={fullExampleData} />
-                    </Box>
-                </LivePreview>
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
 
-                <CodeBlock language="jsx" snippet={fullExampleSnippet} fullCode={fullExampleFullCode} />
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
+      </ContentSection>
 
-                <Box sx={{ mt: 3 }}>
-                    <InfoCallout>
-                        Registration form scenario demonstrating required validation, disabled state, and styling.
-                    </InfoCallout>
-                </Box>
-            </ContentSection>
+    </Box>
+  );
+}
 
-            <Divider sx={{ my: 2 }} />
-
-            {/* ==========================================
-          SUPPORTED PROPERTIES
-      ========================================== */}
-
-            <ContentSection id="supported-properties" title="Supported Properties">
-                <PropsTable data={checkboxPropsData} />
-            </ContentSection>
-
-            <Divider sx={{ my: 2 }} />
-
-            {/* ==========================================
-          RELATED DOCUMENTATION
-      ========================================== */}
-
-            <ContentSection id="related-documentation" title="Related Documentation">
-                <ChipGroup title="Components" items={['Form', 'ConditionalForm']} />
-                <ChipGroup
-                    title="Features"
-                    items={['Validation', 'Grid Layout', 'Disabled Fields', 'Form Styling', 'Conditional Rendering']}
-                />
-                <ChipGroup
-                    title="Fields"
-                    items={['Checkbox Group', 'Radio Group', 'Select Field', 'Text Field']}
-                />
-            </ContentSection>
-
-            {/* ==========================================
-          NEXT STEP
-      ========================================== */}
-
-            <ContentSection id="next-step" title="Next Step">
-                <InfoCallout>
-                    Continue to the ConditionalForm documentation to see how checkbox values can drive dynamic form flows.
-                </InfoCallout>
-            </ContentSection>
-        </Box>
-    );
-};
-
-export default CheckboxPage;
+export default CheckboxField;
 
