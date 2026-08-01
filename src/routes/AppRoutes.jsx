@@ -29,12 +29,12 @@ import TixtFieldPage from '../pages/Fields/TaxtField';
 import EmailFieldPage from '../pages/Fields/EmailField';
 import PasswordFieldPage from '../pages/Fields/PasswordField';
 import NumberField from '../pages/Fields/NumberField';
-import ContentField from '../pages/Fields/Content/Content';
+import ContentField from '../pages/Fields/Content';
 import MultiSelectPage from '../pages/Fields/MultiSelect/MultiSelect';
 
 
 import TextareaField from '../pages/Fields/TextAreaField';
-import RadioGroup from '../pages/Fields/RadioGroup';
+// import RadioGroup from '../pages/Fields/RadioGroup';
 import CheckboxField from '../pages/Fields/Checkbox/Checkbox';
 
 
@@ -49,6 +49,9 @@ import ResponsiveLayoutDoc from '../pages/Features/ResponsiveLayout/ResponsiveLa
 import DateFieldPage from '../pages/Fields/DateField/DateField';
 import RegistrationFormPage from '../pages/Examples/RegistrationForm/index';
 import AddmitionFormPage from '../pages/Examples/AddmitionForm/index';
+import RadioGroupField from '../pages/Fields/RadioGroup';
+import TypeAheadPage from '../pages/Fields/TypeAhead/TypeAhead';
+import SliderFieldPage from '../pages/Fields/Slider/Slider';
 
 
 const AppRoutes = ({ toggleTheme, mode }) => {
@@ -76,12 +79,14 @@ const AppRoutes = ({ toggleTheme, mode }) => {
 
 
         <Route path="fields/textarea-field" element={<TextareaField />} />
-        <Route path="fields/radiogroup-field" element={<RadioGroup />} />
+        <Route path="fields/radiogroup-field" element={<RadioGroupField />} />
         <Route path="fields/checkbox-field" element={<CheckboxField />} />
         <Route path="fields/checkboxgroup-field" element={<CheckboxGroupField />} />
         <Route path="fields/select-field" element={<SelectFieldPage />} />
         <Route path="fields/text-field" element={<TextFieldPage />} />
         <Route path="fields/date-field" element={<DateFieldPage />} />
+        <Route path="fields/typeahead" element={<TypeAheadPage />} />
+        <Route path="fields/slider" element={<SliderFieldPage />} />
 
 
         {/* Features */}

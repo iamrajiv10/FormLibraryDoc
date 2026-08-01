@@ -1,353 +1,299 @@
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
-
 import {
-    PageHeader,
-    ContentSection,
-    ContentBlock,
-    InfoCallout,
-    BulletList,
-    ChipGroup,
-    PropsTable
+  PageHeader,
+  ContentSection,
+  PropertyExample,
+  PropsSection,
+  InfoCallout,
+  ChipGroup
 } from '../../../components/Customs';
 
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
-
 import {
-    overviewContent,
-    basicExampleContent,
-    propertiesContent,
-    stylingContent,
-    validationContent,
-    commonUseCasesContent,
-    fullExampleContent,
-    relatedDocsContent,
-    nextStepContent
+  overviewContent,
+  relatedDocs,
+  nextStepContent
 } from './content';
 
 import {
-    example1Data,
-    example5Data,
-    example9Data
+  basicExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
+  disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
+  fullExampleData
 } from './example';
 
-import { propsData } from './props';
-
 import {
-    basicExampleSnippet,
-    basicExampleFullCode,
-
-    requiredSnippet,
-    requiredFullCode,
-
-    errorMessageSnippet,
-    errorMessageFullCode,
-
-    disabledSnippet,
-    disabledFullCode,
-
-    gridSnippet,
-    gridFullCode,
-
-    styleSnippet,
-    styleFullCode,
-
-    labelStyleSnippet,
-    labelStyleFullCode,
-
-    fieldStylingSnippet,
-    fieldStylingFullCode,
-
-    labelStylingSnippet,
-    labelStylingFullCode,
-
-    validationSnippet,
-    validationFullCode,
-
-    customValidationSnippet,
-    customValidationFullCode,
-
-    fullExampleSnippet,
-    fullExampleFullCode,
-    optionSnippet,
-    optionFullCode
+  basicSnippet,
+  basicFullCode,
+  optionSnippet,
+  optionFullCode,
+  requiredSnippet,
+  requiredFullCode,
+  errorMessageSnippet,
+  errorMessageFullCode,
+  disabledSnippet,
+  disabledFullCode,
+  gridSnippet,
+  gridFullCode,
+  styleSnippet,
+  styleFullCode,
+  labelStyleSnippet,
+  labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
+  fullExampleSnippet,
+  fullExampleCode
 } from './codeExample';
 
-const SelectFieldPage = () => {
-    return (
-        <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
-            <PageHeader
-                title={overviewContent.title}
-                description={overviewContent.description}
-                details={overviewContent.details}
-            />
+import { propsData } from './props';
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-            <InfoCallout sx={{ mb: 5 }}>
-                {overviewContent.conclusion}
-            </InfoCallout>
+function SelectFieldPage() {
+  return (
+    <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
+      <PageHeader
+        title={overviewContent.title}
+        description={overviewContent.description}
+        details={overviewContent.details}
+      />
+      <Divider sx={{ my: 2 }} />
 
-            <Divider sx={{ my: 2 }} />
-            {/* ==========================================
-          BASIC EXAMPLE
-      ========================================== */}
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Select Fields are rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "select"
+          </Typography>
+          .
+        </Typography>
 
-            <ContentSection id="basic-example" title={basicExampleContent.title}>
-                <ContentBlock>
-                    {basicExampleContent.description}
-                </ContentBlock>
+        <LivePreview>
+          <Box sx={{ width: '100%', maxWidth: 400 }}>
+            <Form data={basicExampleData} />
+          </Box>
+        </LivePreview>
 
-                <LivePreview>
-                    <Box sx={{ width: '100%', maxWidth: 400 }}>
-                        <Form data={example1Data} />
-                    </Box>
-                </LivePreview>
+        <CodeBlock
+          language="jsx"
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
+        />
 
-                <CodeBlock
-                    language="jsx"
-                    snippet={basicExampleSnippet}
-                    fullCode={basicExampleFullCode}
-                />
+        <PropertyExample
+          title="options"
+          description="Defines the list of options displayed inside the dropdown."
+          snippet={optionSnippet}
+          fullCode={optionFullCode}
+          note="The user can select one option from the available choices."
+        >
+        </PropertyExample>
 
-                <Box sx={{ mt: 3 }}>
-                    <InfoCallout>
-                        {basicExampleContent.conclusion}
-                    </InfoCallout>
-                </Box>
-            </ContentSection>
+        <InfoCallout>
+          Like all Form Library fields, Select Fields support validation,
+          responsive layouts, styling customization, initial values,
+          disabled states, and conditional rendering.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-            <Divider sx={{ my: 2 }} />
-            {/* ==========================================
-          PROPERTIES
-      ========================================== */}
+      <ContentSection
+        id="properties"
+        title="Validation Properties"
+      >
+        <PropertyExample
+          title="required"
+          description="Marks the select field as mandatory."
+          previewData={requiredExampleData}
+          snippet={requiredSnippet}
+          fullCode={requiredFullCode}
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-            <ContentSection id="properties" title={propertiesContent.title}>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                    options
-                </Typography>
+        <PropertyExample
+          title="errorMessage"
+          description="Customize the validation message displayed when no option is selected."
+          previewData={errorMessageExampleData}
+          snippet={errorMessageSnippet}
+          fullCode={errorMessageFullCode}
+          note='Example: Please select your country.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-                <ContentBlock>
-                    Defines the list of options displayed inside the dropdown.
-                </ContentBlock>
+        <PropertyExample
+          title="disabled"
+          description="Display the select field while preventing selection changes."
+          previewData={disabledExampleData}
+          snippet={disabledSnippet}
+          fullCode={disabledFullCode}
+          note='The options remain visible but cannot be changed.'
+        >
+        </PropertyExample>
 
-                <CodeBlock
-                    language="jsx"
-                    snippet={optionSnippet}
-                    fullCode={optionFullCode}
-                />
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-                <InfoCallout sx={{ mt: 2 }}>
-                    Users can select one option from the available choices.
-                </InfoCallout>
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    required
-                </Typography>
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to the select field."
+          previewData={styleExampleData}
+          snippet={styleSnippet}
+          fullCode={styleFullCode}
+        />
+        <Divider sx={{ my: 2 }} />
 
-                <ContentBlock>
-                    Marks the select field as mandatory.
-                </ContentBlock>
+        <PropertyExample
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
+          snippet={labelStyleSnippet}
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
 
-                <CodeBlock
-                    language="jsx"
-                    snippet={requiredSnippet}
-                    fullCode={requiredFullCode}
-                />
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the select field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
+        />
 
-                <InfoCallout sx={{ mt: 2 }}>
-                    Default validation message:
-                    <br />
-                    This is a required field.
-                </InfoCallout>
-                <InfoCallout>
-                    If the field is left empty during submission, validation
-                    automatically prevents form submission.
-                </InfoCallout>
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    errorMessage
-                </Typography>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-                <ContentBlock>
-                    Customize the validation message displayed when the field is empty.
-                </ContentBlock>
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
 
-                <CodeBlock
-                    language="jsx"
-                    snippet={errorMessageSnippet}
-                    fullCode={errorMessageFullCode}
-                />
+        <PropertyExample
+          description="This example demonstrates options, validation, styling, and responsive layouts working together."
+          previewData={fullExampleData}
+          snippet={fullExampleSnippet}
+          fullCode={fullExampleCode}
+        />
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
 
 
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    disabled
-                </Typography>
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
 
-                <ContentBlock>
-                    Display the field while preventing modifications.
-                </ContentBlock>
+        <ChipGroup items={relatedDocs.components} />
 
-                <LivePreview>
-                    <Box sx={{ width: '100%', maxWidth: 400 }}>
-                        <Form data={example5Data} />
-                    </Box>
-                </LivePreview>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
 
-                <CodeBlock
-                    language="jsx"
-                    snippet={disabledSnippet}
-                    fullCode={disabledFullCode}
-                />
+        <ChipGroup items={relatedDocs.fields} />
 
-                
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
 
-                
-            </ContentSection>
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
 
-            <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
+      </ContentSection>
 
-            {/* ==========================================
-          STYLING
-      ========================================== */}
-
-            <ContentSection id="styling" title={stylingContent.title}>
-                <ContentBlock>
-                    {stylingContent.description}
-                </ContentBlock>
-
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                    Field Styling Example
-                </Typography>
-
-                <CodeBlock
-                    language="jsx"
-                    snippet={fieldStylingSnippet}
-                    fullCode={fieldStylingFullCode}
-                />
-
-                <Typography
-                    variant="h5"
-                    sx={{
-                        fontWeight: 600,
-                        mt: 5,
-                        mb: 2
-                    }}
-                >
-                    Label Styling Example
-                </Typography>
-
-                <CodeBlock
-                    language="jsx"
-                    snippet={labelStylingSnippet}
-                    fullCode={labelStylingFullCode}
-                />
-
-                <Box sx={{ mt: 3 }}>
-                    <InfoCallout>
-                        Field-level styles override global form styles.
-                    </InfoCallout>
-                </Box>
-
-                <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-                    grid
-                </Typography>
-
-                <ContentBlock>
-                    Control how the field is displayed within responsive layouts.
-                </ContentBlock>
-
-                <CodeBlock
-                    language="jsx"
-                    snippet={gridSnippet}
-                    fullCode={gridFullCode}
-                />
-
-                <InfoCallout sx={{ mt: 2 }}>
-                    Select Fields fully support Form Library&apos;s responsive grid system.
-                </InfoCallout>
-            </ContentSection>
-
-            <Divider sx={{ my: 2 }} />
-            
-            {/* ==========================================
-          FULL EXAMPLE
-      ========================================== */}
-
-            <ContentSection
-                id="full-example"
-                title={fullExampleContent.title}
-            >
-                <LivePreview>
-                    <Box sx={{ width: '100%', maxWidth: 400 }}>
-                        <Form data={example9Data} />
-                    </Box>
-                </LivePreview>
-
-                <CodeBlock
-                    language="jsx"
-                    snippet={fullExampleSnippet}
-                    fullCode={fullExampleFullCode}
-                />
-
-                <Box sx={{ mt: 3 }}>
-                    <InfoCallout>
-                        {fullExampleContent.description}
-                    </InfoCallout>
-                </Box>
-            </ContentSection>
-
-            <Divider sx={{ my: 2 }} />
-            {/* ==========================================
-          SUPPORTED PROPERTIES
-      ========================================== */}
-
-            <ContentSection
-                id="supported-properties"
-                title="Supported Properties"
-            >
-                <PropsTable data={propsData} />
-            </ContentSection>
-
-<Divider sx={{ my: 2 }} />
-            {/* ==========================================
-          RELATED DOCUMENTATION
-      ========================================== */}
-
-            <ContentSection
-                id="related-documentation"
-                title={relatedDocsContent.title}
-            >
-                <ChipGroup
-                    title="Components"
-                    items={relatedDocsContent.components}
-                />
-
-                <ChipGroup
-                    title="Other Fields"
-                    items={relatedDocsContent.fields}
-                />
-
-                <ChipGroup
-                    title="Advanced Features"
-                    items={relatedDocsContent.features}
-                />
-            </ContentSection>
-
-            {/* ==========================================
-          NEXT STEP
-      ========================================== */}
-
-            <ContentSection
-                id="next-step"
-                title={nextStepContent.title}
-            >
-                <InfoCallout>
-                    {nextStepContent.description}
-                </InfoCallout>
-            </ContentSection>
-        </Box>
-    );
-};
+    </Box>
+  );
+}
 
 export default SelectFieldPage;
+

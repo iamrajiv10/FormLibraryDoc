@@ -30,10 +30,22 @@ export const textareaFieldProps = [
     description: 'Custom validation message'
   },
   {
+    property: 'defaultValue',
+    type: 'Any',
+    required: 'No',
+    description: 'Initial default value'
+  },
+  {
     property: 'disabled',
     type: 'boolean',
     required: 'No',
     description: 'Disables editing'
+  },
+  {
+    property: 'grid',
+    type: 'object',
+    required: 'No',
+    description: 'Responsive layout configuration'
   },
   {
     property: 'style',
@@ -48,9 +60,12 @@ export const textareaFieldProps = [
     description: 'Label styling'
   },
   {
-    property: 'grid',
-    type: 'object',
+    property: 'size',
+    type: 'String',
     required: 'No',
-    description: 'Responsive layout configuration'
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];
+
+export const propsData = textareaFieldProps;
+

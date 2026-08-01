@@ -1,4 +1,4 @@
-export const basicExampleSnippet = `const formData = [
+export const basicSnippet = `const formData = [
   {
     label: "Email Address",
     name: "email",
@@ -6,7 +6,7 @@ export const basicExampleSnippet = `const formData = [
   }
 ];`;
 
-export const basicExampleFullCode = `import { Form } from 'skemvora';
+export const basicFullCode = `import { Form } from 'skemvora';
 
 
 function Example() {
@@ -30,14 +30,23 @@ export const requiredSnippet = `{
   required: true
 }`;
 
-export const requiredFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-    required: true
-  }
-];`;
+export const requiredFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      required: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 
 export const errorMessageSnippet = `{
   label: "Email Address",
@@ -47,226 +56,7 @@ export const errorMessageSnippet = `{
   errorMessage: "Please enter your email address."
 }`;
 
-export const errorMessageFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-    required: true,
-    errorMessage: "Please enter your email address."
-  }
-];`;
-
-export const valueSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-}`;
-
-export const valueFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-  }
-];`;
-
-export const disabledSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-  disabled: true
-}`;
-
-export const disabledFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-    disabled: true
-  }
-];`;
-
-export const gridSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-
-  grid: {
-    md: 12,
-    xs: 12
-  }
-}`;
-
-export const gridFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-
-    grid: {
-      md: 12,
-      xs: 12
-    }
-  }
-];`;
-
-export const styleSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-
-  style: {
-    borderColor: "#1976d2",
-    borderRadius: "8px"
-  }
-}`;
-
-export const styleFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-
-    style: {
-      borderColor: "#1976d2",
-      borderRadius: "8px"
-    }
-  }
-];`;
-
-export const labelStyleSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-
-  labelStyle: {
-    color: "#1976d2",
-    fontWeight: "600"
-  }
-}`;
-
-export const labelStyleFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-
-    labelStyle: {
-      color: "#1976d2",
-      fontWeight: "600"
-    }
-  }
-];`;
-
-export const fieldStylingSnippet = `{
-  label: "Work Email",
-  name: "workEmail",
-  type: "email",
-
-  style: {
-    borderRadius: "10px",
-    padding: "12px"
-  }
-}`;
-
-export const fieldStylingFullCode = `const formData = [
-  {
-    label: "Work Email",
-    name: "workEmail",
-    type: "email",
-
-    style: {
-      borderRadius: "10px",
-      padding: "12px"
-    }
-  }
-];`;
-
-export const labelStylingSnippet = `{
-  label: "Work Email",
-  name: "workEmail",
-  type: "email",
-
-  labelStyle: {
-    color: "#1565c0",
-    fontWeight: "bold"
-  }
-}`;
-
-export const labelStylingFullCode = `const formData = [
-  {
-    label: "Work Email",
-    name: "workEmail",
-    type: "email",
-
-    labelStyle: {
-      color: "#1565c0",
-      fontWeight: "bold"
-    }
-  }
-];`;
-
-export const validationSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-  required: true
-}`;
-
-export const validationFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-    required: true
-  }
-];`;
-
-export const customValidationSnippet = `{
-  label: "Email Address",
-  name: "email",
-  type: "email",
-  required: true,
-  errorMessage: "Email address is required."
-}`;
-
-export const customValidationFullCode = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-    required: true,
-    errorMessage: "Email address is required."
-  }
-];`;
-
-export const fullExampleSnippet = `const formData = [
-  {
-    label: "Email Address",
-    name: "email",
-    type: "email",
-
-    required: true,
-
-    errorMessage: "Please enter your email address.",
-
-    style: {
-      borderRadius: "8px"
-    },
-
-    labelStyle: {
-      color: "#1976d2"
-    },
-
-    grid: {
-      md: 12,
-      xs: 12
-    }
-  }
-];`;
-
-export const fullExampleFullCode = `import { Form } from 'skemvora';
+export const errorMessageFullCode = `import { Form } from 'skemvora';
 
 
 function Example() {
@@ -275,19 +65,60 @@ function Example() {
       label: "Email Address",
       name: "email",
       type: "email",
-
       required: true,
+      errorMessage: "Please enter your email address."
+    }
+  ];
 
-      errorMessage: "Please enter your email address.",
+  return <Form data={formData} />;
+}
 
-      style: {
-        borderRadius: "8px"
-      },
+export default Example;`;
 
-      labelStyle: {
-        color: "#1976d2"
-      },
+export const disabledSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+  disabled: true
+}`;
 
+export const disabledFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      disabled: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const gridSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+  grid: {
+    md: 12,
+    xs: 12
+  }
+}`;
+
+export const gridFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
       grid: {
         md: 12,
         xs: 12
@@ -299,3 +130,169 @@ function Example() {
 }
 
 export default Example;`;
+
+export const styleSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+  style: {
+    borderRadius: "8px",
+    borderColor: "#1976d2"
+  }
+}`;
+
+export const styleFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      style: {
+        borderRadius: "8px",
+        borderColor: "#1976d2"
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const labelStyleSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+  labelStyle: {
+    color: "#1976d2",
+    fontWeight: "600"
+  }
+}`;
+
+export const labelStyleFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      labelStyle: {
+        color: "#1976d2",
+        fontWeight: "600"
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+
+export const defaultValueSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+
+  defaultValue: "user@example.com"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+    
+      defaultValue: "user@example.com"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Email Address",
+  name: "email",
+  type: "email",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+export const fullExampleSnippet = `const formData = [
+  {
+    label: "Email Address",
+    name: "email",
+    type: "email",
+    required: true,
+    errorMessage: "Please enter your email address.",
+    style: {
+      borderRadius: "8px"
+    },
+    labelStyle: {
+      color: "#1976d2"
+    },
+    grid: {
+      md: 12,
+      xs: 12
+    }
+  }
+];`;
+
+export const fullExampleCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Email Address",
+      name: "email",
+      type: "email",
+      required: true,
+      errorMessage: "Please enter your email address.",
+      style: {
+        borderRadius: "8px"
+      },
+      labelStyle: {
+        color: "#1976d2"
+      },
+      grid: {
+        md: 12,
+        xs: 12
+      }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+

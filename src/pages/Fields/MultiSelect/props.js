@@ -15,7 +15,7 @@ export const propsData = [
     property: 'type',
     type: 'string',
     required: 'Yes',
-    description: 'Must be "multiselect"'
+    description: 'Must be "multiSelect"'
   },
   {
     property: 'options',
@@ -48,6 +48,12 @@ export const propsData = [
     description: 'Custom validation error message'
   },
   {
+    property: 'defaultValue',
+    type: 'Any',
+    required: 'No',
+    description: 'Initial default value'
+  },
+  {
     property: 'disabled',
     type: 'boolean',
     required: 'No',
@@ -70,6 +76,14 @@ export const propsData = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
+  },
+  {
+    property: 'size',
+    type: 'String',
+    required: 'No',
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];
+
+
 

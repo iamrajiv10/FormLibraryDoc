@@ -1,27 +1,31 @@
-import { Box, Typography, Grid, Divider } from '@mui/material';
+import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
-
 
 import {
   PageHeader,
-  InfoCallout,
-  PropertyExample,
-  RelatedSection,
-  NextStepCard,
-  FeatureCard,
   ContentSection,
+  PropertyExample,
+  PropsSection,
+  InfoCallout,
   ChipGroup
 } from '../../../components/Customs';
 
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
+import {
+  overviewContent,
+  relatedDocs,
+  nextStepContent
+} from './content';
 
 import {
   basicExampleData,
   requiredExampleData,
   errorMessageExampleData,
   disabledExampleData,
+  gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData
 } from './example';
 
@@ -34,32 +38,51 @@ import {
   errorMessageFullCode,
   disabledSnippet,
   disabledFullCode,
+  gridSnippet,
+  gridFullCode,
   styleSnippet,
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   fullExampleSnippet,
-  fullExampleFullCode
+  fullExampleCode
 } from './codeExample';
 
-import { textareaFieldProps } from './props';
-import { relatedDocs } from './content';
-import { PropsTable } from '../../../components/Customs';
+import { propsData } from './props';
 import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-const TextareaField = () => {
+function TextareaField() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
-        title="Textarea Field"
-        description="The Textarea Field is used to collect multi-line text input from users."
+        title={overviewContent.title}
+        description={overviewContent.description}
+        details={overviewContent.details}
       />
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="basic-example" title="Basic Example">
-        <Typography color="text.secondary" sx={{ mb: 3 }}>
-          Textarea fields are ideal for descriptions, comments, messages,
-          feedback, and any other content that requires multiple lines.
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Textarea Fields are rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "textarea"
+          </Typography>
+          .
         </Typography>
 
         <LivePreview>
@@ -75,181 +98,190 @@ const TextareaField = () => {
         />
 
         <InfoCallout>
-          Textarea Fields are rendered when the field type is set to{' '}
-          <strong>"textarea"</strong>. They support validation, responsive
-          layouts, styling customization, disabled states, and conditional
-          rendering.
+          Like all Form Library fields, Textarea Fields support validation,
+          responsive layouts, styling customization, initial values,
+          disabled states, and conditional rendering.
         </InfoCallout>
       </ContentSection>
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
-
-      <ContentSection id="properties" title="Properties">
+      <ContentSection
+        id="properties"
+        title="Validation Properties"
+      >
         <PropertyExample
           title="required"
           description="Marks the textarea field as mandatory."
-          data={requiredExampleData}
+          previewData={requiredExampleData}
           snippet={requiredSnippet}
           fullCode={requiredFullCode}
-        />
-
-        <InfoCallout>
-          If the field is empty during submission, Form Library automatically
-          displays the default validation message:
-          <strong> This is a required field.</strong>
-        </InfoCallout>
-        <Box sx={{ mb: 5 }}></Box>
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="errorMessage"
-          description="Customize the validation message."
-          data={errorMessageExampleData}
+          description="Customize the validation message displayed when the field is empty."
+          previewData={errorMessageExampleData}
           snippet={errorMessageSnippet}
           fullCode={errorMessageFullCode}
-          
-        />
-
-        <InfoCallout>
-          Use custom error messages to provide more meaningful feedback to users.
-        </InfoCallout>
-        <Box sx={{ mb: 5 }}></Box>
-
+          note='Example: Please enter a description.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="disabled"
-          description="Prevent users from editing the textarea."
-          data={disabledExampleData}
+          description="Display the field while preventing modifications."
+          previewData={disabledExampleData}
           snippet={disabledSnippet}
           fullCode={disabledFullCode}
-        />
+        >
+        </PropertyExample>
 
-        <InfoCallout>
-          Disabled fields remain visible but cannot be modified.
-        </InfoCallout>
-        <Box sx={{ mb: 5 }}></Box>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="style"
-          description="Apply custom styling to a specific textarea field."
-          data={styleExampleData}
+          description="Apply custom styling directly to the textarea field."
+          previewData={styleExampleData}
           snippet={styleSnippet}
           fullCode={styleFullCode}
         />
-
-        <InfoCallout>
-          Field-level styles override global form styling.
-        </InfoCallout>
-        <Box sx={{ mb: 5 }}></Box>
-
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="labelStyle"
-          description="Customize the appearance of the field label."
-          data={labelStyleExampleData}
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
-        />
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
 
-        <InfoCallout>
-          Label styling is useful for branding and design consistency.
-        </InfoCallout>
-      </ContentSection>
-
-                  <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="textarea-behavior" title="Textarea Behavior">
-        <Typography paragraph>
-          Unlike standard text fields, textarea fields are designed for longer
-          content and support multiple lines of user input.
-        </Typography>
-
-        <Typography paragraph>
-          Typical use cases include:
-        </Typography>
-
-        <ul>
-          <li>Descriptions</li>
-          <li>Comments</li>
-          <li>Feedback</li>
-          <li>Support Messages</li>
-          <li>Additional Notes</li>
-        </ul>
-      </ContentSection>
-                  <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="validation" title="Validation">
         <PropertyExample
-          title="Required Validation"
-          description="Textarea fields support Form Library's built-in validation system."
-          data={requiredExampleData}
-          snippet={requiredSnippet}
-          fullCode={requiredFullCode}
+          title="size"
+          description="Apply a predefined size variant to the textarea field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
-          Validation automatically prevents form submission when required
-          textarea fields are empty.
+          Field-level styles override global form styles.
         </InfoCallout>
       </ContentSection>
-                  <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
 
-      <ContentSection id="full-example" title="Full Example">
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 500 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-        <CodeBlock
-          language="jsx"
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
+
+        <PropertyExample
+          description="This example demonstrates a complete form with a textarea field with different configurations."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
-          fullCode={fullExampleFullCode}
+          fullCode={fullExampleCode}
         />
 
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
+
+
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
+
+        <ChipGroup items={relatedDocs.components} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
+
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
         <InfoCallout>
-          This example combines validation, styling, responsive layouts, and
-          custom labels.
+          {nextStepContent.description}
         </InfoCallout>
       </ContentSection>
 
-            <Divider sx={{ my: 2 }} />
-
-
-      <ContentSection id="supported-properties" title="Supported Properties">
-        <PropsTable data={textareaFieldProps} />
-      </ContentSection>
-
-            <Divider sx={{ my: 2 }} />
-
-
-<ContentSection
-                id="related-documentation"
-                title={relatedDocs.title}
-            >
-                <ChipGroup
-                    title="Components"
-                    items={relatedDocs.components}
-                />
-
-                <ChipGroup
-                    title="Other Fields"
-                    items={relatedDocs.fields}
-                />
-
-                <ChipGroup
-                    title="Advanced Features"
-                    items={relatedDocs.features}
-                />
-            </ContentSection>
-
-
-      {/* <NextStepCard
-        title="Radio Group"
-        description="Learn how Form Library handles single-selection fields with multiple options."
-      /> */}
     </Box>
   );
-};
+}
 
 export default TextareaField;
+

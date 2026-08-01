@@ -29,6 +29,8 @@ export const sidebarConfig = [
       { label: 'CheckBox Group Field', path: '/fields/checkboxgroup-field' },
       { label: 'Select Field', path: '/fields/select-field' },
       { label: 'MultiSelect', path: '/fields/multiselect' },
+      { label: 'TypeAhead', path: '/fields/typeahead' },
+      { label: 'Slider', path: '/fields/slider' },
       { label: 'Content Field', path: '/fields/content-field' },
     ],
   },

@@ -1,18 +1,6 @@
 import React from 'react';
-import {
-  Box,
-  Grid,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableRow,
-  Typography
-} from '@mui/material';
-
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
+import { Box, Divider, Typography } from '@mui/material';
+import { Form } from 'skemvora';
 
 import {
   PageHeader,
@@ -21,14 +9,17 @@ import {
   BulletList,
   InfoCallout,
   ChipGroup,
-  StepSection,
-  PropsTable
+  PropsSection,
+  PropsTable,
+  PropertyExample
 } from '../../../components/Customs';
+
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   overviewContent,
   whyUseFormContent,
-  benefitsContent,
   importContent,
   basicExampleContent,
   fieldConfigurationContent,
@@ -41,11 +32,18 @@ import {
   gridContent,
   stylingContent,
   buttonsContent,
-  relatedFeaturesContent,
-  nextStepsContent
+  relatedDocs,
+  nextStepContent
 } from './content';
 
-import { basicFormData } from './example';
+import {
+  basicFormData,
+  validationFormData,
+  initialValuesFormData,
+  disabledFieldsFormData,
+  gridFormData,
+  styledFormData
+} from './example';
 
 import {
   importSnippet,
@@ -73,9 +71,7 @@ import {
   fieldLevelStylingSnippet,
   fieldLevelStylingFullCode,
   customButtonsSnippet,
-  customButtonsFullCode,
-  defaultErrorSnippet,
-  defaultErrorFullCode
+  customButtonsFullCode
 } from './codeExample';
 
 import {
@@ -83,18 +79,14 @@ import {
   fieldPropertiesData,
   fieldTypesData
 } from './props';
-// import { Form } from 'skemvora';
-
-import { Form } from 'skemvora';
-
 
 const FormPage = () => {
   return (
     <Box
       sx={{
-        maxWidth: 1000,
-        mx: 'auto',
-        pb: 10
+        pb: 8,
+        maxWidth: '1000px',
+        mx: 'auto'
       }}
     >
       {/* ==========================================
@@ -107,15 +99,16 @@ const FormPage = () => {
         details={overviewContent.details}
       />
 
-      <ContentBlock>
-        {overviewContent.conclusion}
-      </ContentBlock>
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           WHY USE FORM
       ========================================== */}
 
-      <ContentSection title={whyUseFormContent.title}>
+      <ContentSection
+        id="why-use-form"
+        title={whyUseFormContent.title}
+      >
         <ContentBlock>
           {whyUseFormContent.description}
         </ContentBlock>
@@ -125,48 +118,55 @@ const FormPage = () => {
         <ContentBlock>
           {whyUseFormContent.conclusion}
         </ContentBlock>
+
+        <InfoCallout>
+          Form Library is fully schema-driven. Just define the data array and
+          the Form component builds the entire form for you.
+        </InfoCallout>
       </ContentSection>
 
-      {/* ==========================================
-          BENEFITS
-      ========================================== */}
-
-      <ContentSection title="Benefits">
-        <ChipGroup
-          items={benefitsContent}
-        />
-      </ContentSection>
-
-      {/* ==========================================
-          IMPORT
-      ========================================== */}
-
-      <ContentSection title={importContent.title}>
-        <ContentBlock>
-          {importContent.description}
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={importSnippet}
-          fullCode={importFullCode}
-        />
-      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           BASIC EXAMPLE
       ========================================== */}
 
-      <ContentSection title={basicExampleContent.title}>
-        <ContentBlock>
-          {basicExampleContent.description}
-        </ContentBlock>
+      <ContentSection
+        id="basic-example"
+        title={basicExampleContent.title}
+      >
+        <Typography>
+          Form components are rendered by passing a
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            data
+          </Typography>
+          array of field configuration objects to the
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            Form
+          </Typography>
+          component.
+        </Typography>
 
         <Typography
           variant="h6"
           sx={{
             fontWeight: 600,
-            mb: 2
+            mb: 2,
+            mt: 3
           }}
         >
           Live Preview
@@ -201,18 +201,42 @@ const FormPage = () => {
           />
         </Box>
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {basicExampleContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {basicExampleContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
+
+      {/* ==========================================
+          IMPORT
+      ========================================== */}
+
+      <ContentSection
+        id="import"
+        title={importContent.title}
+      >
+        <ContentBlock>
+          {importContent.description}
+        </ContentBlock>
+
+        <CodeBlock
+          language="jsx"
+          snippet={importSnippet}
+          fullCode={importFullCode}
+        />
+      </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           FIELD CONFIGURATION
       ========================================== */}
 
-      <ContentSection title={fieldConfigurationContent.title}>
+      <ContentSection
+        id="field-configuration"
+        title={fieldConfigurationContent.title}
+      >
         <ContentBlock>
           {fieldConfigurationContent.description}
         </ContentBlock>
@@ -234,98 +258,51 @@ const FormPage = () => {
             Common Field Properties
           </Typography>
 
-          <TableContainer
-            component={Paper}
-            variant="outlined"
-          >
-            <Table>
-              <TableBody>
-                {fieldPropertiesData.map((row) => (
-                  <TableRow key={row.property}>
-                    <TableCell
-                      sx={{
-                        fontFamily: 'monospace',
-                        fontWeight: 600,
-                        width: 180
-                      }}
-                    >
-                      {row.property}
-                    </TableCell>
-
-                    <TableCell
-                      sx={{
-                        fontFamily: 'monospace',
-                        width: 120
-                      }}
-                    >
-                      {row.type}
-                    </TableCell>
-
-                    <TableCell>
-                      {row.description}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+          <PropsTable data={fieldPropertiesData} />
         </Box>
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {fieldConfigurationContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {fieldConfigurationContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           FIELD TYPES
       ========================================== */}
 
-      <ContentSection title={fieldTypesContent.title}>
+      <ContentSection
+        id="field-types"
+        title={fieldTypesContent.title}
+      >
         <ContentBlock>
           {fieldTypesContent.description}
         </ContentBlock>
 
-        <TableContainer
-          component={Paper}
-          variant="outlined"
-        >
-          <Table>
-            <TableBody>
-              {fieldTypesData.map((row) => (
-                <TableRow key={row.type}>
-                  <TableCell
-                    sx={{
-                      fontFamily: 'monospace',
-                      fontWeight: 600,
-                      width: 180
-                    }}
-                  >
-                    {row.type}
-                  </TableCell>
+        <PropsTable data={fieldTypesData.map((row) => ({
+          property: row.type,
+          type: 'string',
+          required: '—',
+          description: row.description
+        }))} />
 
-                  <TableCell>
-                    {row.description}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            Each field type includes its own documentation page with examples and configuration options.
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          Each field type includes its own documentation page with examples
+          and configuration options.
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           FORM SUBMISSION
       ========================================== */}
 
-      <ContentSection title={submitContent.title}>
+      <ContentSection
+        id="on-submit"
+        title={submitContent.title}
+      >
         <ContentBlock>
           {submitContent.description}
         </ContentBlock>
@@ -354,18 +331,21 @@ const FormPage = () => {
           />
         </Box>
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {submitContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {submitContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           TRACK CHANGES
       ========================================== */}
 
-      <ContentSection title={changeContent.title}>
+      <ContentSection
+        id="on-change"
+        title={changeContent.title}
+      >
         <ContentBlock>
           {changeContent.description}
         </ContentBlock>
@@ -387,63 +367,60 @@ const FormPage = () => {
             Common Use Cases
           </Typography>
 
-          <BulletList
-            items={[
-              'Auto-save functionality',
-              'Real-time calculations',
-              'Dynamic UI updates',
-              'Analytics tracking',
-              'Preview screens'
-            ]}
-          />
+          <BulletList items={changeContent.useCases} />
         </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           VALIDATION
       ========================================== */}
 
-      <ContentSection title={validationContent.title}>
+      <ContentSection
+        id="validation"
+        title={validationContent.title}
+      >
         <ContentBlock>
           {validationContent.description}
         </ContentBlock>
 
-        <Typography
-          variant="h6"
-          sx={{
-            fontWeight: 600,
-            mb: 2
-          }}
-        >
-          Required Field
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="required"
+          description="Marks a field as mandatory. Submission is blocked until the field has a value."
+          previewData={validationFormData}
           snippet={validationSnippet}
           fullCode={validationFullCode}
+          note={`Default validation message: ${validationContent.errorMessage}`}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            Default error: <strong>{validationContent.errorMessage}</strong>
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          Set a custom errorMessage on the field to override the default
+          validation message.
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           INITIAL VALUES
       ========================================== */}
 
-      <ContentSection title={initialValuesContent.title}>
+      <ContentSection
+        id="initial-values"
+        title={initialValuesContent.title}
+      >
         <ContentBlock>
           {initialValuesContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="initialValues"
+          description="Pre-fill the whole form using a name/value object passed to the Form component."
+          previewData={initialValuesFormData}
           snippet={initialValueSnippet}
           fullCode={initialValueFullCode}
+          note="Values passed via initialValues take precedence over field-level defaultValue."
         />
 
         <Box sx={{ mt: 4 }}>
@@ -457,106 +434,71 @@ const FormPage = () => {
             Common Use Cases
           </Typography>
 
-          <BulletList
-            items={initialValuesContent.useCases}
-          />
+          <BulletList items={initialValuesContent.useCases} />
         </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           DISABLED FIELDS
       ========================================== */}
 
-      <ContentSection title={disabledFieldsContent.title}>
+      <ContentSection
+        id="disabled-fields"
+        title={disabledFieldsContent.title}
+      >
         <ContentBlock>
           {disabledFieldsContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="disabled"
+          description="Display a field in a read-only state while keeping its value visible."
+          previewData={disabledFieldsFormData}
           snippet={disabledFieldSnippet}
           fullCode={disabledFieldFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {disabledFieldsContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <InfoCallout>
+          {disabledFieldsContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           GRID LAYOUT
       ========================================== */}
 
-      <ContentSection title={gridContent.title}>
+      <ContentSection
+        id="grid-layout"
+        title={gridContent.title}
+      >
         <ContentBlock>
           {gridContent.description}
         </ContentBlock>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="grid"
+          description="Control how each field is positioned within responsive layouts."
+          previewData={gridFormData}
           snippet={gridLayoutSnippet}
           fullCode={gridLayoutFullCode}
+          note={gridContent.conclusion}
         />
-
-        <Box sx={{ mt: 4 }}>
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 600,
-              mb: 2
-            }}
-          >
-            Result
-          </Typography>
-
-          <Paper
-            variant="outlined"
-            sx={{
-              p: 3
-            }}
-          >
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600 }}
-            >
-              Desktop
-            </Typography>
-
-            <Typography sx={{ mb: 3 }}>
-              First Name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Last Name
-            </Typography>
-
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600 }}
-            >
-              Mobile
-            </Typography>
-
-            <Typography>
-              First Name
-            </Typography>
-
-            <Typography>
-              Last Name
-            </Typography>
-          </Paper>
-
-          <Box sx={{ mt: 3 }}>
-            <InfoCallout>
-              {gridContent.conclusion}
-            </InfoCallout>
-          </Box>
-        </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           STYLING
       ========================================== */}
 
-      <ContentSection title={stylingContent.title}>
+      <ContentSection
+        id="styling"
+        title={stylingContent.title}
+      >
         <ContentBlock>
           {stylingContent.description}
         </ContentBlock>
@@ -568,7 +510,7 @@ const FormPage = () => {
             mb: 2
           }}
         >
-          Global Styling
+          Global Styling (formStyles)
         </Typography>
 
         <CodeBlock
@@ -578,9 +520,7 @@ const FormPage = () => {
         />
 
         <Box sx={{ mt: 3, mb: 4 }}>
-          <BulletList
-            items={stylingContent.globalUseCases}
-          />
+          <BulletList items={stylingContent.globalUseCases} />
         </Box>
 
         <Typography
@@ -599,24 +539,31 @@ const FormPage = () => {
           fullCode={fieldLevelStylingFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {stylingContent.conclusion}
-          </InfoCallout>
-        </Box>
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to a field using the style and labelStyle properties."
+          previewData={styledFormData}
+          snippet={fieldLevelStylingSnippet}
+          fullCode={fieldLevelStylingFullCode}
+        />
+
+        <InfoCallout>
+          {stylingContent.conclusion}
+        </InfoCallout>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           CUSTOM BUTTONS
       ========================================== */}
 
-      <ContentSection title={buttonsContent.title}>
+      <ContentSection
+        id="custom-buttons"
+        title={buttonsContent.title}
+      >
         <ContentBlock>
           {buttonsContent.description}
-        </ContentBlock>
-
-        <ContentBlock>
-          {buttonsContent.conclusion}
         </ContentBlock>
 
         <CodeBlock
@@ -636,53 +583,88 @@ const FormPage = () => {
             Supported Workflows
           </Typography>
 
-          <BulletList
-            items={buttonsContent.workflows}
-          />
+          <BulletList items={buttonsContent.workflows} />
         </Box>
       </ContentSection>
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
           FORM PROPERTIES
       ========================================== */}
 
-      <ContentSection title="Form Properties">
-        <PropsTable data={propsData} />
-      </ContentSection>
+      <PropsSection
+        id="form-properties"
+        title="Form Properties"
+        data={propsData}
+      />
+
+      <Divider sx={{ my: 2 }} />
 
       {/* ==========================================
-          RELATED FEATURES
+          RELATED DOCUMENTATION
       ========================================== */}
 
-      <ContentSection title={relatedFeaturesContent.title}>
-        <ChipGroup
-          items={relatedFeaturesContent.features}
-        />
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
+
+        <ChipGroup items={relatedDocs.components} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
       </ContentSection>
 
+      <Divider sx={{ my: 2 }} />
+
       {/* ==========================================
-          NEXT STEPS
+          NEXT STEP
       ========================================== */}
 
-      <ContentSection title={nextStepsContent.title}>
-        <ChipGroup
-          title="Field Documentation"
-          items={nextStepsContent.fieldDocumentation}
-        />
-
-        <ChipGroup
-          title="Advanced Features"
-          items={nextStepsContent.advancedFeatures}
-        />
-
-        <Box sx={{ mt: 4 }}>
-          <InfoCallout>
-            {nextStepsContent.conclusion}
-          </InfoCallout>
-        </Box>
+      <ContentSection
+        id="next-step"
+        title={nextStepContent.title}
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
       </ContentSection>
     </Box>
   );
 };
 
 export default FormPage;
+

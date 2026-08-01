@@ -28,6 +28,8 @@ import {
   gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData,
   prefixExampleData,
   suffixExampleData,
@@ -50,6 +52,10 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   stylingFieldSnippet,
   stylingLabelSnippet,
   validationSnippet,
@@ -82,7 +88,7 @@ function NumberField() {
 
       <ContentSection
         id="basic-example"
-        title="Basic Example"
+        title="Basic Example (Mandatory Properties)"
       >
         <Typography >
           Number Fields are rendered when the field type is set to
@@ -121,7 +127,7 @@ function NumberField() {
 
       <ContentSection
         id="properties"
-        title="Properties"
+        title="Validation Properties"
       >
         <PropertyExample
           title="required"
@@ -154,6 +160,13 @@ function NumberField() {
         >
         </PropertyExample>
 
+      </ContentSection>
+            <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
         <PropertyExample
           title="grid"
           description="Control how the field is displayed within responsive layouts."
@@ -162,6 +175,7 @@ function NumberField() {
           fullCode={gridFullCode}
         >
         </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="style"
@@ -170,67 +184,23 @@ function NumberField() {
           snippet={styleSnippet}
           fullCode={styleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="labelStyle"
           description="Apply styling to the field label."
           previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
-        />
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
-          title="prefix"
-          description="Adds a static value before the number input."
-          previewData={prefixExampleData}
-          snippet={prefixSnippet}
-          fullCode={prefixFullCode}
-        />
-
-        <PropertyExample
-          title="suffix"
-          description="Adds a static value after the number input."
-          previewData={suffixExampleData}
-          snippet={suffixSnippet}
-          fullCode={suffixFullCode}
-        />
-
-        <PropertyExample
-          title="maxDigits"
-          description="Defines the maximum number of digits allowed in the number field."
-          previewData={maxDigitExampleData}
-          snippet={maxDigitSnippet}
-          fullCode={maxDigitFullCode}
-          note={'The user can enter up to 10 digits only.'}
-        />
-
-        <PropertyExample
-          title="precision"
-          description="Controls the number of decimal places allowed in the value."
-          previewData={precisionExampleData}
-          snippet={precisionSnippet}
-          fullCode={precisionFullCode}
-          note={'Allowed: 100.25  . Use "0" if do not want decimal value.'}
-        />
-      </ContentSection>
-            <Divider sx={{ my: 2 }} />
-
-      <ContentSection
-        id="styling"
-        title="Styling"
-      >
-        <Typography >
-          Number Fields support both field-level styling and global styling.
-        </Typography>
-
-        <CodeSection
-          title="Field Styling Example"
-          snippet={stylingFieldSnippet}
-        />
-
-        <CodeSection
-          title="Label Styling Example"
-          snippet={stylingLabelSnippet}
+          title="size"
+          description="Apply a predefined size variant to the number field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
@@ -240,57 +210,77 @@ function NumberField() {
             <Divider sx={{ my: 2 }} />
 
       <ContentSection
-        id="validation"
-        title="Validation"
+        id="other"
+        title="Other Properties"
       >
-        <Typography >
-          Number Fields support Form Library&apos;s built-in validation system.
-        </Typography>
-
-        <CodeSection
-          title="Required Validation"
-          snippet={validationSnippet}
+        <PropertyExample
+          title="prefix"
+          description="Adds a static value before the number input."
+          previewData={prefixExampleData}
+          snippet={prefixSnippet}
+          fullCode={prefixFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
-        <InfoCallout >
-          If the field is left empty during submission, validation automatically
-          prevents form submission.
-        </InfoCallout>
-        <Box sx={{my:4}}></Box>
-
-        <CodeSection
-          title="Custom Validation Message"
-          snippet={validationMessageSnippet}
+        <PropertyExample
+          title="suffix"
+          description="Adds a static value after the number input."
+          previewData={suffixExampleData}
+          snippet={suffixSnippet}
+          fullCode={suffixFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
-        <InfoCallout
-        >
-          Age is required.
-        </InfoCallout>
+        <PropertyExample
+          title="maxDigits"
+          description="Defines the maximum number of digits allowed in the number field."
+          previewData={maxDigitExampleData}
+          snippet={maxDigitSnippet}
+          fullCode={maxDigitFullCode}
+          note={'The user can enter up to 10 digits only.'}
+        />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="precision"
+          description="Controls the number of decimal places allowed in the value."
+          previewData={precisionExampleData}
+          snippet={precisionSnippet}
+          fullCode={precisionFullCode}
+          note={'Allowed: 100.25  . Use "0" if do not want decimal value.'}
+        />
+        
       </ContentSection>
 
             <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="full-example"
         title="Full Example"
       >
-        <Typography >
-          This example demonstrates validation, styling, responsive layouts,
-          and initial values working together.
-        </Typography>
 
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 450 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates a complete form with various field types, including number fields with different configurations."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
           fullCode={fullExampleCode}
         />
+        
       </ContentSection>
             <Divider sx={{ my: 2 }} />
 

@@ -1,85 +1,68 @@
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
-
 import {
   PageHeader,
   ContentSection,
-  ContentBlock,
+  PropertyExample,
+  PropsSection,
   InfoCallout,
-  BulletList,
-  ChipGroup,
-  PropsTable
+  ChipGroup
 } from '../../../components/Customs';
-
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   overviewContent,
-  basicExampleContent,
-  propertiesContent,
-  stylingContent,
-  validationContent,
-  fullExampleContent,
-  relatedDocsContent,
+  relatedDocs,
   nextStepContent
 } from './content';
 
 import {
-  example1Data,
-  example4Data,
-  example5Data,
-  example9Data
-} from './textFieldData';
-
-import { propsData } from './props';
+  basicExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
+  disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
+  prefixExampleData,
+  suffixExampleData,
+  fullExampleData
+} from './example';
 
 import {
-  basicExampleSnippet,
-  basicExampleFullCode,
-
+  basicSnippet,
+  basicFullCode,
   requiredSnippet,
   requiredFullCode,
-
   errorMessageSnippet,
   errorMessageFullCode,
-
   disabledSnippet,
   disabledFullCode,
-
-  initialValuesSnippet,
-  initialValuesFullCode,
-
-  placeholderSnippet,
-  placeholderFullCode,
-
   gridSnippet,
   gridFullCode,
-
   styleSnippet,
   styleFullCode,
-
   labelStyleSnippet,
   labelStyleFullCode,
-
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   prefixSnippet,
   prefixFullCode,
-
   suffixSnippet,
   suffixFullCode,
-
-  validationSnippet,
-  validationFullCode,
-
-  customValidationSnippet,
-  customValidationFullCode,
-
   fullExampleSnippet,
-  fullExampleFullCode
-} from './snippetCode';
+  fullExampleCode
+} from './codeExample';
 
-const TextFieldPage = () => {
+import { propsData } from './props';
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
+
+function TextField() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
@@ -87,363 +70,251 @@ const TextFieldPage = () => {
         description={overviewContent.description}
         details={overviewContent.details}
       />
-
-      <InfoCallout sx={{ mb: 5 }}>{overviewContent.conclusion}</InfoCallout>
-
       <Divider sx={{ my: 2 }} />
-      {/* ==========================================
-          BASIC EXAMPLE
-      ========================================== */}
 
-      <ContentSection id="basic-example" title={basicExampleContent.title}>
-        <ContentBlock>{basicExampleContent.description}</ContentBlock>
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Text Fields are rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "text"
+          </Typography>
+          .
+        </Typography>
 
         <LivePreview>
           <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example1Data} />
+            <Form data={basicExampleData} />
           </Box>
         </LivePreview>
 
         <CodeBlock
           language="jsx"
-          snippet={basicExampleSnippet}
-          fullCode={basicExampleFullCode}
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>{basicExampleContent.conclusion}</InfoCallout>
-        </Box>
+        <InfoCallout>
+          Like all Form Library fields, Text Fields support validation,
+          responsive layouts, styling customization, initial values,
+          disabled states, and conditional rendering.
+        </InfoCallout>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          PROPERTIES
-      ========================================== */}
-
-      <ContentSection id="properties" title={propertiesContent.title}>
-        <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-          label
-        </Typography>
-
-        <ContentBlock>
-          Defines the text displayed above the field.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={placeholderSnippet}
-          fullCode={placeholderFullCode}
-        />
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          required
-        </Typography>
-
-        <ContentBlock>
-          Makes the field mandatory during validation.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+      <ContentSection
+        id="properties"
+        title="Validation Properties"
+      >
+        <PropertyExample
+          title="required"
+          description="Marks the text field as mandatory."
+          previewData={requiredExampleData}
           snippet={requiredSnippet}
           fullCode={requiredFullCode}
-        />
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-        <InfoCallout sx={{ mt: 2 }}>
-          Validation happens when the form is submitted.
-        </InfoCallout>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          errorMessage
-        </Typography>
-
-        <ContentBlock>
-          Customize validation error message.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="errorMessage"
+          description="Customize the validation message displayed when the field is empty."
+          previewData={errorMessageExampleData}
           snippet={errorMessageSnippet}
           fullCode={errorMessageFullCode}
-        />
+          note='Example: Please enter your name.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          disabled
-        </Typography>
-
-        <ContentBlock>
-          Disables user interaction with the field.
-        </ContentBlock>
-
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example5Data} />
-          </Box>
-        </LivePreview>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="disabled"
+          description="Display the field while preventing modifications."
+          previewData={disabledExampleData}
           snippet={disabledSnippet}
           fullCode={disabledFullCode}
-        />
+        >
+        </PropertyExample>
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          initialValues Support
-        </Typography>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-        <ContentBlock>
-          Prefilled values are passed through the Form component using initialValues.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={initialValuesSnippet}
-          fullCode={initialValuesFullCode}
-        />
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          placeholder
-        </Typography>
-
-        <ContentBlock>
-          Displays hint text inside the field.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={placeholderSnippet}
-          fullCode={placeholderFullCode}
-        />
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          grid
-        </Typography>
-
-        <ContentBlock>
-          Controls responsive field layout.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
           snippet={gridSnippet}
           fullCode={gridFullCode}
-        />
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          style
-        </Typography>
-
-        <ContentBlock>
-          Customize field appearance.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="style"
+          description="Apply custom styling directly to the text field."
+          previewData={styleExampleData}
           snippet={styleSnippet}
           fullCode={styleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          labelStyle
-        </Typography>
-
-        <ContentBlock>
-          Customize label appearance.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="labelStyle"
+          description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
           fullCode={labelStyleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the text field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
+        />
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          Prefix
-        </Typography>
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
-        <ContentBlock>
-          Adds a static value before the input field content.<br />
-          It is useful when the field needs a fixed indicator or symbol before the entered value.
-        </ContentBlock>
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
 
-        <CodeBlock
-          language="jsx"
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="other"
+        title="Other Properties"
+      >
+        <PropertyExample
+          title="prefix"
+          description="Adds a static value before the text input."
+          previewData={prefixExampleData}
           snippet={prefixSnippet}
           fullCode={prefixFullCode}
         />
+        <Divider sx={{ my: 2 }} />
 
-        <Typography variant="h5" sx={{ fontWeight: 600, mt: 5, mb: 2 }}>
-          Suffix
-        </Typography>
-
-        <ContentBlock>
-          Adds a static value after the input field content.<br />
-          It is useful when the field needs additional information after the entered value.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          title="suffix"
+          description="Adds a static value after the text input."
+          previewData={suffixExampleData}
           snippet={suffixSnippet}
           fullCode={suffixFullCode}
         />
-      </ContentSection>
 
-
-
-      <Divider sx={{ my: 2 }} />
-
-      {/* ==========================================
-          STYLING
-      ========================================== */}
-
-      <ContentSection id="styling" title={stylingContent.title}>
-        <ContentBlock>{stylingContent.description}</ContentBlock>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-          Field Styling Example
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
-          snippet={styleSnippet}
-          fullCode={styleFullCode}
-        />
-
-        <Typography
-          variant="h5"
-          sx={{ fontWeight: 600, mt: 5, mb: 2 }}
-        >
-          Label Styling Example
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
-          snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
-        />
-
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            Field-level styles override global form styles.
-          </InfoCallout>
-        </Box>
       </ContentSection>
 
       <Divider sx={{ my: 2 }} />
-
-      {/* ==========================================
-          VALIDATION
-      ========================================== */}
-
-      <ContentSection id="validation" title={validationContent.title}>
-        <ContentBlock>{validationContent.description}</ContentBlock>
-
-        <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-          required validation
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
-          snippet={validationSnippet}
-          fullCode={validationFullCode}
-        />
-
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            If the field is left empty during submission, validation automatically prevents form submission.
-          </InfoCallout>
-        </Box>
-
-        <Typography
-          variant="h5"
-          sx={{ fontWeight: 600, mt: 5, mb: 2 }}
-        >
-          custom validation message
-        </Typography>
-
-        <ContentBlock>
-          Customize validation error message.
-        </ContentBlock>
-
-        <CodeBlock
-          language="jsx"
-          snippet={customValidationSnippet}
-          fullCode={customValidationFullCode}
-        />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      {/* ==========================================
-          FULL EXAMPLE
-      ========================================== */}
 
       <ContentSection
         id="full-example"
-        title={fullExampleContent.title}
+        title="Full Example"
       >
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={example9Data} />
-          </Box>
-        </LivePreview>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates a complete form with various text fields with different configurations."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
-          fullCode={fullExampleFullCode}
+          fullCode={fullExampleCode}
         />
 
-        <Box sx={{ mt: 3 }}>
-          <InfoCallout>
-            {fullExampleContent.description}
-          </InfoCallout>
-        </Box>
       </ContentSection>
-
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          SUPPORTED PROPERTIES
-      ========================================== */}
-
-      <ContentSection
+      <PropsSection
         id="supported-properties"
         title="Supported Properties"
-      >
-        <PropsTable data={propsData} />
-      </ContentSection>
-
+        data={propsData}
+      />
       <Divider sx={{ my: 2 }} />
 
-      {/* ==========================================
-          RELATED DOCUMENTATION
-      ========================================== */}
 
       <ContentSection
         id="related-documentation"
-        title={relatedDocsContent.title}
+        title="Related Documentation"
       >
-        <ChipGroup title="Components" items={relatedDocsContent.components} />
-        <ChipGroup title="Other Fields" items={relatedDocsContent.fields} />
-        <ChipGroup title="Advanced Features" items={relatedDocsContent.features} />
-      </ContentSection>
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
 
-      {/* ==========================================
-          NEXT STEP
-      ========================================== */}
+        <ChipGroup items={relatedDocs.components} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
 
       <ContentSection
         id="next-step"
-        title={nextStepContent.title}
+        title="Next Step"
       >
-        <InfoCallout>{nextStepContent.description}</InfoCallout>
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
       </ContentSection>
+
     </Box>
   );
-};
+}
 
-export default TextFieldPage;
+export default TextField;
 

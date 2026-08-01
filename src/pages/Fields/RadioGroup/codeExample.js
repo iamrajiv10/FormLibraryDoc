@@ -326,7 +326,7 @@ export const radioFullExampleSnippet = `const formData = [
   }
 ];`;
 
-export const radioFullExampleFullCode = `import { Form } from 'skemvora';
+export const radioFullExampleCode = `import { Form } from 'skemvora';
 
 
 function Example() {
@@ -357,6 +357,64 @@ function Example() {
         md: 6,
         xs: 12
       }
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const defaultValueSnippet = `{
+  label: "Are you satisfied?",
+  name: "satisfaction",
+  type: "radio",
+    options: ["Yes", "No"],
+
+  defaultValue: "Yes"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Are you satisfied?",
+      name: "satisfaction",
+      type: "radio",
+        options: ["Yes", "No"],
+    
+      defaultValue: "Yes"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Are you satisfied?",
+  name: "satisfaction",
+  type: "radio",
+    options: ["Yes", "No"],
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Are you satisfied?",
+      name: "satisfaction",
+      type: "radio",
+    options: ["Yes", "No"],
+
+      size: "small"
     }
   ];
 

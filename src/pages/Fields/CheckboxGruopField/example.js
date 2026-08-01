@@ -63,6 +63,39 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const gridExampleData = [
+  {
+    label: 'Select Options',
+    name: 'options',
+    type: 'checkboxGroup',
+    options: ['Option 1', 'Option 2'],
+    grid: {
+      md: 6,
+      xs: 12
+    }
+  }
+];
+
+export const defaultValueExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'checkboxGroup',
+    options: ['React', 'JavaScript', 'CSS'],
+    defaultValue: ['React', 'CSS']
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'checkboxGroup',
+    options: ['React', 'JavaScript', 'CSS'],
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Select Technologies',

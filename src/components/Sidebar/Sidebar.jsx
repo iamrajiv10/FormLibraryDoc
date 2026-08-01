@@ -20,9 +20,28 @@ const SidebarContent = ({ onClose }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [openSections, setOpenSections] = useState({
-    'Getting Started': true,
+  const [openSections, setOpenSections] = useState(() => {
+    const initialOpen = { 'Getting Started': true };
+    sidebarConfig.forEach(section => {
+      if (section.items.some(item => location.pathname === item.path)) {
+        initialOpen[section.title] = true;
+      }
+    });
+    return initialOpen;
   });
+
+  React.useEffect(() => {
+    sidebarConfig.forEach(section => {
+      if (section.items.some(item => location.pathname === item.path)) {
+        setOpenSections(prev => {
+          if (!prev[section.title]) {
+            return { ...prev, [section.title]: true };
+          }
+          return prev;
+        });
+      }
+    });
+  }, [location.pathname]);
 
   const toggleSection = (title) => {
     setOpenSections((prev) => ({

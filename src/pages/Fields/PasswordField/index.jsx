@@ -1,33 +1,33 @@
-import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
 import { Form } from 'skemvora';
 
 import {
   PageHeader,
   ContentSection,
-  ContentBlock,
-  BulletList,
-  InfoCallout,
-  ChipGroup,
   PropertyExample,
-  PropsSection
+  PropsSection,
+  InfoCallout,
+  ChipGroup
 } from '../../../components/Customs';
-
-import LivePreview from '../../../components/LivePreview/LivePreview';
-import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
 import {
   overviewContent,
-  relatedDocs
+  relatedDocs,
+  nextStepContent
 } from './content';
 
 import {
   basicExampleData,
+  requiredExampleData,
+  errorMessageExampleData,
   disabledExampleData,
+  gridExampleData,
+  styleExampleData,
+  labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData
 } from './example';
-
-import { propsData } from './props';
 
 import {
   basicSnippet,
@@ -44,13 +44,19 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
-  validationSnippet,
-  validationFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   fullExampleSnippet,
-  fullExampleFullCode
+  fullExampleCode
 } from './codeExample';
 
-function PasswordFieldPage() {
+import { propsData } from './props';
+import LivePreview from '../../../components/LivePreview/LivePreview';
+import CodeBlock from '../../../components/CodeBlock/CodeBlock';
+
+function PasswordField() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
@@ -58,13 +64,13 @@ function PasswordFieldPage() {
         description={overviewContent.description}
         details={overviewContent.details}
       />
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="basic-example"
-        title="Basic Example"
+        title="Basic Example (Mandatory Properties)"
       >
-        <ContentBlock>
+        <Typography>
           Password Fields are rendered when the field type is set to
           <Typography
             component="span"
@@ -77,7 +83,7 @@ function PasswordFieldPage() {
             "password"
           </Typography>
           .
-        </ContentBlock>
+        </Typography>
 
         <LivePreview>
           <Box sx={{ width: '100%', maxWidth: 400 }}>
@@ -97,154 +103,129 @@ function PasswordFieldPage() {
           disabled states, and conditional rendering.
         </InfoCallout>
       </ContentSection>
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="properties"
-        title="Properties"
+        title="Validation Properties"
       >
         <PropertyExample
           title="required"
           description="Marks the password field as mandatory."
+          previewData={requiredExampleData}
           snippet={requiredSnippet}
           fullCode={requiredFullCode}
-          note="Default validation message: This is a required field."
-        />
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="errorMessage"
           description="Customize the validation message displayed when the field is empty."
+          previewData={errorMessageExampleData}
           snippet={errorMessageSnippet}
           fullCode={errorMessageFullCode}
-          note="Example message: Please enter your password."
-        />
+          note='Example: Please enter your password.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="disabled"
           description="Display the field while preventing modifications."
+          previewData={disabledExampleData}
           snippet={disabledSnippet}
           fullCode={disabledFullCode}
         >
-          <LivePreview>
-            <Box sx={{ width: '100%', maxWidth: 400 }}>
-              <Form data={disabledExampleData} />
-            </Box>
-          </LivePreview>
         </PropertyExample>
 
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
         <PropertyExample
           title="grid"
           description="Control how the field is displayed within responsive layouts."
+          previewData={gridExampleData}
           snippet={gridSnippet}
           fullCode={gridFullCode}
-          note="Password Fields fully support Form Library's responsive grid system."
-        />
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-                <PropertyExample
+        <PropertyExample
           title="style"
           description="Apply custom styling directly to the password field."
+          previewData={styleExampleData}
           snippet={styleSnippet}
           fullCode={styleFullCode}
-          note="Use this when a specific Password Field requires custom styling."
         />
+        <Divider sx={{ my: 2 }} />
 
         <PropertyExample
           title="labelStyle"
           description="Apply styling to the field label."
+          previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
-          note="This allows labels to align with branding and design requirements."
-        />
-      </ContentSection>
-            <Divider sx={{ my: 2 }} />
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
 
-      <ContentSection
-        id="styling"
-        title="Styling"
-      >
-        <ContentBlock>
-          Password Fields support both field-level styling and global styling.
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the password field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
+        />
+
+        <InfoCallout>
           Field-level styles override global form styles.
-        </ContentBlock>
-
-        <Typography
-          variant="h6"
-          sx={{ fontWeight: 600, mb: 2 }}
-        >
-          Field Styling Example
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
-          snippet={styleSnippet}
-          fullCode={styleFullCode}
-        />
-
-        <Typography
-          variant="h6"
-          sx={{ fontWeight: 600, mb: 2, mt: 4 }}
-        >
-          Label Styling Example
-        </Typography>
-
-        <CodeBlock
-          language="jsx"
-          snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
-        />
+        </InfoCallout>
       </ContentSection>
-            <Divider sx={{ my: 2 }} />
-
+      <Divider sx={{ my: 2 }} />
       <ContentSection
-        id="validation"
-        title="Validation"
+        id="values"
+        title="Initial Value Properties"
       >
-        <ContentBlock>
-          Password Fields support Form Library's built-in validation system.
-        </ContentBlock>
-
         <PropertyExample
-          title="Required Validation"
-          description="Validation automatically prevents submission when required fields are empty."
-          snippet={requiredSnippet}
-          fullCode={requiredFullCode}
-        />
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
 
-        <PropertyExample
-          title="Custom Validation Message"
-          description="Provide a custom error message for failed validation."
-          snippet={validationSnippet}
-          fullCode={validationFullCode}
-          note="Example: Password is required."
-        />
       </ContentSection>
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="full-example"
         title="Full Example"
       >
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 400 }}>
-            <Form data={fullExampleData} />
-          </Box>
-        </LivePreview>
 
-        <CodeBlock
-          language="jsx"
+        <PropertyExample
+          description="This example demonstrates a complete form with a password field with different configurations."
+          previewData={fullExampleData}
           snippet={fullExampleSnippet}
-          fullCode={fullExampleFullCode}
+          fullCode={fullExampleCode}
         />
 
-        <InfoCallout>
-          This example demonstrates validation, styling,
-          responsive layouts, and initial values working together.
-        </InfoCallout>
       </ContentSection>
-            <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2 }} />
 
-      <PropsSection data={propsData} />
-            <Divider sx={{ my: 2 }} />
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
+
 
       <ContentSection
         id="related-documentation"
@@ -252,7 +233,10 @@ function PasswordFieldPage() {
       >
         <Typography
           variant="h6"
-          sx={{ fontWeight: 600, mb: 2 }}
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
         >
           Components
         </Typography>
@@ -261,7 +245,11 @@ function PasswordFieldPage() {
 
         <Typography
           variant="h6"
-          sx={{ fontWeight: 600, mb: 2, mt: 4 }}
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
         >
           Other Fields
         </Typography>
@@ -270,7 +258,11 @@ function PasswordFieldPage() {
 
         <Typography
           variant="h6"
-          sx={{ fontWeight: 600, mb: 2, mt: 4 }}
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
         >
           Advanced Features
         </Typography>
@@ -283,13 +275,13 @@ function PasswordFieldPage() {
         title="Next Step"
       >
         <InfoCallout>
-          Continue to the Number Field documentation to learn how
-          Form Library handles numeric inputs and quantity-based
-          form data.
+          {nextStepContent.description}
         </InfoCallout>
       </ContentSection>
+
     </Box>
   );
 }
 
-export default PasswordFieldPage;
+export default PasswordField;
+
