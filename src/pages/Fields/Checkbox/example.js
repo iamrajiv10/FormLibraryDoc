@@ -68,6 +68,24 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Accept Terms',
+    name: 'terms',
+    type: 'checkbox',
+    defaultValue: true
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Accept Terms',
+    name: 'terms',
+    type: 'checkbox',
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Accept Terms and Conditions',

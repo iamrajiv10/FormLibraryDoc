@@ -27,6 +27,8 @@ import {
   disabledExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   gridExampleData,
   fullExampleData
 } from './example';
@@ -44,6 +46,10 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   gridSnippet,
   gridFullCode,
   fullExampleSnippet,
@@ -169,12 +175,36 @@ function CheckboxGroupField() {
           description="Apply styling to the checkbox group label."
           previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the checkbox group field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
           Field-level styles override global form styles.
         </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 

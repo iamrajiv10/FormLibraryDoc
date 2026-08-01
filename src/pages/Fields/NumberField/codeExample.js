@@ -339,6 +339,60 @@ export const validationMessageSnippet = `{
   errorMessage: "Age is required."
 }`;
 
+
+export const defaultValueSnippet = `{
+  label: "Age",
+  name: "age",
+  type: "number",
+
+  defaultValue: 25
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Age",
+      name: "age",
+      type: "number",
+    
+      defaultValue: 25
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Age",
+  name: "age",
+  type: "number",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Age",
+      name: "age",
+      type: "number",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Years of Experience",

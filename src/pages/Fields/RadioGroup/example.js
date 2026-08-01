@@ -76,6 +76,26 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Are you satisfied?',
+    name: 'satisfaction',
+    type: 'radio',
+    options: ['Yes', 'No'],
+    defaultValue: 'Yes'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Are you satisfied?',
+    name: 'satisfaction',
+    type: 'radio',
+    options: ['Yes', 'No'],
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Are you happy?',

@@ -30,6 +30,12 @@ export const textareaFieldProps = [
     description: 'Custom validation message'
   },
   {
+    property: 'defaultValue',
+    type: 'Any',
+    required: 'No',
+    description: 'Initial default value'
+  },
+  {
     property: 'disabled',
     type: 'boolean',
     required: 'No',
@@ -52,6 +58,12 @@ export const textareaFieldProps = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
+  },
+  {
+    property: 'size',
+    type: 'String',
+    required: 'No',
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];
 

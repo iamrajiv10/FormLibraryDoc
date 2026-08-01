@@ -414,6 +414,64 @@ function Example() {
 
 export default Example;`;
 
+
+export const defaultValueSnippet = `{
+  label: "Select Skills",
+  name: "skills",
+  type: "multiSelect",
+    options: ["React", "JavaScript", "Node.js", "CSS"],
+
+  defaultValue: ["React", "Node.js"]
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Select Skills",
+      name: "skills",
+      type: "multiSelect",
+        options: ["React", "JavaScript", "Node.js", "CSS"],
+    
+      defaultValue: ["React", "Node.js"]
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Select Skills",
+  name: "skills",
+  type: "multiSelect",
+    options: ["React", "JavaScript", "Node.js", "CSS"],
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Select Skills",
+      name: "skills",
+      type: "multiSelect",
+    options: ["React", "JavaScript", "Node.js", "CSS"],
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Skills",

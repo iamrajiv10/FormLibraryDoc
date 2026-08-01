@@ -243,6 +243,60 @@ function Example() {
 
 export default Example;`;
 
+export const defaultValueSnippet = `{
+  label: "Full Name",
+  name: "fullName",
+  type: "text",
+
+  defaultValue: "John Doe"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+
+      defaultValue: "John Doe"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Full Name",
+  name: "fullName",
+  type: "text",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Full Name",
+      name: "fullName",
+      type: "text",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
 export const fullExampleSnippet = `const formData = [
   {
     label: "First Name",
@@ -287,6 +341,8 @@ export const fullExampleSnippet = `const formData = [
     required: true,
     errorMessage: "Please enter your email.",
     placeholder: "Enter email",
+    defaultValue: "john@example.com",
+    size: "small",
     style: {
       borderRadius: "8px"
     },

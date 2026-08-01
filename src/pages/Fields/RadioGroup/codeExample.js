@@ -364,3 +364,61 @@ function Example() {
 }
 
 export default Example;`;
+
+export const defaultValueSnippet = `{
+  label: "Are you satisfied?",
+  name: "satisfaction",
+  type: "radio",
+    options: ["Yes", "No"],
+
+  defaultValue: "Yes"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Are you satisfied?",
+      name: "satisfaction",
+      type: "radio",
+        options: ["Yes", "No"],
+    
+      defaultValue: "Yes"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Are you satisfied?",
+  name: "satisfaction",
+  type: "radio",
+    options: ["Yes", "No"],
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Are you satisfied?",
+      name: "satisfaction",
+      type: "radio",
+    options: ["Yes", "No"],
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;

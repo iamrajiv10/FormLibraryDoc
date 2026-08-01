@@ -30,10 +30,10 @@ export const propsData = [
     description: 'Custom validation message'
   },
   {
-    property: 'value',
-    type: 'string',
+    property: 'defaultValue',
+    type: 'Any',
     required: 'No',
-    description: 'Initial value'
+    description: 'Initial default value'
   },
   {
     property: 'disabled',
@@ -58,5 +58,11 @@ export const propsData = [
     type: 'object',
     required: 'No',
     description: 'Responsive layout configuration'
+  },
+  {
+    property: 'size',
+    type: 'String',
+    required: 'No',
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];

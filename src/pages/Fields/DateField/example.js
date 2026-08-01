@@ -70,6 +70,24 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Joining Date',
+    name: 'joiningDate',
+    type: 'date',
+    defaultValue: '2024-01-15'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Joining Date',
+    name: 'joiningDate',
+    type: 'date',
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Employee Name',

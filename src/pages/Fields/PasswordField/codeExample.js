@@ -227,6 +227,60 @@ function Example() {
 
 export default Example;`;
 
+
+export const defaultValueSnippet = `{
+  label: "Password",
+  name: "password",
+  type: "password",
+
+  defaultValue: "secret123"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Password",
+      name: "password",
+      type: "password",
+    
+      defaultValue: "secret123"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Password",
+  name: "password",
+  type: "password",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Password",
+      name: "password",
+      type: "password",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Password",

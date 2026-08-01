@@ -195,6 +195,60 @@ function Example() {
 
 export default Example;`;
 
+
+export const defaultValueSnippet = `{
+  label: "Accept Terms",
+  name: "terms",
+  type: "checkbox",
+
+  defaultValue: true
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Accept Terms",
+      name: "terms",
+      type: "checkbox",
+    
+      defaultValue: true
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Accept Terms",
+  name: "terms",
+  type: "checkbox",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Accept Terms",
+      name: "terms",
+      type: "checkbox",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Accept Terms and Conditions",

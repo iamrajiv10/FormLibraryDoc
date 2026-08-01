@@ -24,6 +24,8 @@ import {
   gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   prefixExampleData,
   suffixExampleData,
   fullExampleData
@@ -44,6 +46,10 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   prefixSnippet,
   prefixFullCode,
   suffixSnippet,
@@ -173,10 +179,36 @@ function TextField() {
           snippet={labelStyleSnippet}
           fullCode={labelStyleFullCode}
         />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the text field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
+        />
 
         <InfoCallout>
           Field-level styles override global form styles.
         </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 

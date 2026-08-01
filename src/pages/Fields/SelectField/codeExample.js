@@ -473,6 +473,64 @@ function Example() {
 
 export default Example;`;
 
+
+export const defaultValueSnippet = `{
+  label: "Country",
+  name: "country",
+  type: "select",
+    options: ["India", "USA", "Canada"],
+
+  defaultValue: "India"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+        options: ["India", "USA", "Canada"],
+    
+      defaultValue: "India"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Country",
+  name: "country",
+  type: "select",
+    options: ["India", "USA", "Canada"],
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Country",
+      name: "country",
+      type: "select",
+    options: ["India", "USA", "Canada"],
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Country",

@@ -70,6 +70,24 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Password',
+    name: 'password',
+    type: 'password',
+    defaultValue: 'secret123'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Password',
+    name: 'password',
+    type: 'password',
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Password',

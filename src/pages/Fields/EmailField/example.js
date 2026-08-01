@@ -70,6 +70,24 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Email Address',
+    name: 'email',
+    type: 'email',
+    defaultValue: 'user@example.com'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Email Address',
+    name: 'email',
+    type: 'email',
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Email Address',

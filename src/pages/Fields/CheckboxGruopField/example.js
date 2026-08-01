@@ -76,6 +76,26 @@ export const gridExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'checkboxGroup',
+    options: ['React', 'JavaScript', 'CSS'],
+    defaultValue: ['React', 'CSS']
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'checkboxGroup',
+    options: ['React', 'JavaScript', 'CSS'],
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Select Technologies',

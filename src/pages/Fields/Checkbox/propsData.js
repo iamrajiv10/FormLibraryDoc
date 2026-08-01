@@ -36,6 +36,12 @@ export const propsData = [
     description: 'Disables checkbox'
   },
   {
+    property: 'defaultValue',
+    type: 'Any',
+    required: 'No',
+    description: 'Initial default value'
+  },
+  {
     property: 'grid',
     type: 'object',
     required: 'No',
@@ -52,6 +58,12 @@ export const propsData = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
+  },
+  {
+    property: 'size',
+    type: 'String',
+    required: 'No',
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];
 
@@ -93,6 +105,12 @@ export const checkboxPropsData = [
     description: 'Disables checkbox'
   },
   {
+    property: 'defaultValue',
+    type: 'Any',
+    required: 'No',
+    description: 'Initial default value'
+  },
+  {
     property: 'grid',
     type: 'object',
     required: 'No',
@@ -109,6 +127,14 @@ export const checkboxPropsData = [
     type: 'object',
     required: 'No',
     description: 'Label styling'
+  },
+  {
+    property: 'size',
+    type: 'String',
+    required: 'No',
+    description: 'Predefined size variant (e.g. small, medium, large)'
   }
 ];
+
+
 

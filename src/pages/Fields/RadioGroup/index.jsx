@@ -24,6 +24,8 @@ import {
   gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData
 } from './example';
 
@@ -45,7 +47,11 @@ import {
   radioLabelStyleSnippet,
   radioLabelStyleFullCode,
   radioFullExampleSnippet,
-  radioFullExampleCode
+  radioFullExampleCode,
+  sizeSnippet,
+  sizeFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode
 } from './codeExample';
 
 import { propsData } from './props';
@@ -177,12 +183,36 @@ function RadioGroupField() {
           description="Apply styling to the field label."
           previewData={labelStyleExampleData}
           snippet={radioLabelStyleSnippet}
-          fullCode={radioLabelStyleFullCode}
+          fullCode={radioLabelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the radio group field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
           Field-level styles override global form styles.
         </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 

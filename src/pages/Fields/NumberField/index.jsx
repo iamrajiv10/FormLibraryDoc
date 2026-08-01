@@ -28,6 +28,8 @@ import {
   gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData,
   prefixExampleData,
   suffixExampleData,
@@ -50,6 +52,10 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   stylingFieldSnippet,
   stylingLabelSnippet,
   validationSnippet,
@@ -185,7 +191,16 @@ function NumberField() {
           description="Apply styling to the field label."
           previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the number field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
@@ -238,6 +253,21 @@ function NumberField() {
       </ContentSection>
 
             <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
 
       <ContentSection
         id="full-example"

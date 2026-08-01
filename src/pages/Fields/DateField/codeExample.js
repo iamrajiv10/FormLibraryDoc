@@ -200,6 +200,60 @@ function Example() {
 export default Example;`;
 
 
+
+export const defaultValueSnippet = `{
+  label: "Joining Date",
+  name: "joiningDate",
+  type: "date",
+
+  defaultValue: "2024-01-15"
+}`;
+
+export const defaultValueFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Joining Date",
+      name: "joiningDate",
+      type: "date",
+    
+      defaultValue: "2024-01-15"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
+
+export const sizeSnippet = `{
+  label: "Joining Date",
+  name: "joiningDate",
+  type: "date",
+
+  size: "small"
+}`;
+
+export const sizeFullCode = `import { Form } from 'skemvora';
+
+
+function Example() {
+  const formData = [
+    {
+      label: "Joining Date",
+      name: "joiningDate",
+      type: "date",
+
+      size: "small"
+    }
+  ];
+
+  return <Form data={formData} />;
+}
+
+export default Example;`;
 export const fullExampleSnippet = `const formData = [
   {
     label: "Employee Name",

@@ -70,6 +70,24 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Full Name',
+    name: 'fullName',
+    type: 'text',
+    defaultValue: 'John Doe'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Full Name',
+    name: 'fullName',
+    type: 'text',
+    size: 'small'
+  }
+];
+
 export const prefixExampleData = [
   {
     label: 'Username',

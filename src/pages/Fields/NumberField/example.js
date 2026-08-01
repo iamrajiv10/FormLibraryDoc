@@ -108,6 +108,24 @@ export const precisionExampleData = [
 }
 ]
 
+export const defaultValueExampleData = [
+  {
+    label: 'Age',
+    name: 'age',
+    type: 'number',
+    defaultValue: 25
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Age',
+    name: 'age',
+    type: 'number',
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Years of Experience',

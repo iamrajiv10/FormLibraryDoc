@@ -98,6 +98,26 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'multiSelect',
+    options: ['React', 'JavaScript', 'Node.js', 'CSS'],
+    defaultValue: ['React', 'Node.js']
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Select Skills',
+    name: 'skills',
+    type: 'multiSelect',
+    options: ['React', 'JavaScript', 'Node.js', 'CSS'],
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Skills',

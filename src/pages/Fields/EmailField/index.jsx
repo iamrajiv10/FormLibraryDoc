@@ -24,6 +24,8 @@ import {
   gridExampleData,
   styleExampleData,
   labelStyleExampleData,
+  defaultValueExampleData,
+  sizeExampleData,
   fullExampleData
 } from './example';
 
@@ -42,6 +44,10 @@ import {
   styleFullCode,
   labelStyleSnippet,
   labelStyleFullCode,
+  defaultValueSnippet,
+  defaultValueFullCode,
+  sizeSnippet,
+  sizeFullCode,
   fullExampleSnippet,
   fullExampleCode
 } from './codeExample';
@@ -165,12 +171,36 @@ function EmailField() {
           description="Apply styling to the field label."
           previewData={labelStyleExampleData}
           snippet={labelStyleSnippet}
-          fullCode={labelStyleFullCode}
+          fullCode={labelStyleFullCode}        />
+        <Divider sx={{ my: 2 }} />
+
+        <PropertyExample
+          title="size"
+          description="Apply a predefined size variant to the email field."
+          previewData={sizeExampleData}
+          snippet={sizeSnippet}
+          fullCode={sizeFullCode}
+          note='Supported variants: small, medium, large.'
         />
 
         <InfoCallout>
           Field-level styles override global form styles.
         </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+      <ContentSection
+        id="values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="defaultValue"
+          description="Sets an initial value that is displayed when the field first renders."
+          previewData={defaultValueExampleData}
+          snippet={defaultValueSnippet}
+          fullCode={defaultValueFullCode}
+        >
+        </PropertyExample>
+
       </ContentSection>
       <Divider sx={{ my: 2 }} />
 

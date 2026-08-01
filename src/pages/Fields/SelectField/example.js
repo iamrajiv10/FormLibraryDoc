@@ -77,6 +77,26 @@ export const labelStyleExampleData = [
   }
 ];
 
+export const defaultValueExampleData = [
+  {
+    label: 'Country',
+    name: 'country',
+    type: 'select',
+    options: ['India', 'USA', 'Canada'],
+    defaultValue: 'India'
+  }
+];
+
+export const sizeExampleData = [
+  {
+    label: 'Country',
+    name: 'country',
+    type: 'select',
+    options: ['India', 'USA', 'Canada'],
+    size: 'small'
+  }
+];
+
 export const fullExampleData = [
   {
     label: 'Country',
