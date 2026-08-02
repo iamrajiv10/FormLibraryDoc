@@ -27,7 +27,7 @@ export const formConfigSnippet = `const formData = [
 
 export const formConfigFullCode = formConfigSnippet;
 
-export const renderFormSnippet = `import { Form } from "form-library";
+export const renderFormSnippet = `import { Form } from "skemvora";
 
 function App() {
   return (
@@ -41,7 +41,7 @@ export default App;`;
 
 export const renderFormFullCode = renderFormSnippet;
 
-export const handleSubmitSnippet = `import { Form } from "form-library";
+export const handleSubmitSnippet = `import { Form } from "skemvora";
 
 function App() {
 

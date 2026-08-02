@@ -1,17 +1,17 @@
 export const overviewContent = {
   title: "Overview",
   description:
-    "Welcome to Form Library.",
+    "Welcome to Skemvora.",
   details:
-    "Form Library is a configuration-driven React form solution designed to help developers build dynamic, maintainable, and scalable forms with minimal code.",
+    "Skemvora is a configuration-driven React form library designed to help developers build dynamic, maintainable, and scalable forms with minimal code.",
   additionalDetails:
-    "Instead of manually creating individual inputs, validation logic, layouts, and state management for every form, Form Library allows you to describe your form structure using simple configuration objects. The library takes care of rendering the user interface, handling interactions, and maintaining a consistent experience across your application.",
+    "Instead of manually creating individual inputs, validation logic, layouts, and state management for every form, Skemvora allows you to describe your form structure using simple configuration objects. The library takes care of rendering the user interface, handling interactions, and maintaining a consistent experience across your application.",
   conclusion:
-    "Whether you're building a registration form, onboarding workflow, profile editor, survey, or enterprise business application, Form Library helps you move faster while keeping your codebase clean and maintainable."
+    "Whether you're building a registration form, onboarding workflow, profile editor, survey, or enterprise business application, Skemvora helps you move faster while keeping your codebase clean and maintainable."
 };
 
-export const whyFormLibraryContent = {
-  title: "Why Form Library?",
+export const whySkemvoraContent = {
+  title: "Why Skemvora?",
   intro:
     "Building forms is one of the most repetitive tasks in web development.",
   challenges: [
@@ -24,7 +24,7 @@ export const whyFormLibraryContent = {
     "Styling consistency"
   ],
   conclusion:
-    "Form Library provides a unified solution that allows teams to define forms through configuration instead of repeatedly building the same functionality from scratch."
+    "Skemvora provides a unified solution that allows teams to define forms through configuration instead of repeatedly building the same functionality from scratch."
 };
 
 export const philosophyContent = [
@@ -54,12 +54,12 @@ export const featuresContent = [
   {
     title: "Multiple Field Types",
     description:
-      "Support for common input types including Text, Email, Password, Number, Date, Textarea, Radio Group, Checkbox, Checkbox Group, and Select."
+      "Support for common input types including Text, Email, Password, Number, Date, Textarea, Radio Group, Checkbox, Checkbox Group, Select, MultiSelect, TypeAhead, Slider, Content, and File upload."
   },
   {
     title: "Validation Support",
     description:
-      "Define required fields and validation behavior directly within the field configuration."
+      "Define required fields and custom error messages directly within the field configuration."
   },
   {
     title: "Responsive Grid Layouts",
@@ -79,7 +79,7 @@ export const featuresContent = [
   {
     title: "Prefilled Values",
     description:
-      "Populate forms with existing data when editing records or restoring saved drafts."
+      "Populate forms with existing data when editing records or restoring saved drafts using initialValues or field-level defaultValue."
   },
   {
     title: "Custom Buttons",
@@ -96,7 +96,7 @@ export const featuresContent = [
 export const howItWorksContent = {
   title: "How It Works",
   description:
-    "At its core, Form Library renders forms using configuration data.",
+    "At its core, Skemvora renders forms using configuration data.",
   conclusion:
     "The library automatically generates the corresponding user interface, validation behavior, and state management. This approach significantly reduces boilerplate code and makes forms easier to maintain."
 };
@@ -115,7 +115,7 @@ export const mainComponentsContent = [
 ];
 
 export const useCasesContent = {
-  title: "When Should You Use Form Library?",
+  title: "When Should You Use Skemvora?",
   items: [
     "Your application contains multiple forms",
     "You want consistent form behavior across projects",
@@ -129,5 +129,6 @@ export const useCasesContent = {
 export const nextStepsContent = {
   title: "Next Steps",
   description:
-    "Ready to get started? Continue to the Installation guide to add Form Library to your project and build your first form in just a few minutes."
+    "Ready to get started? Continue to the Installation guide to add Skemvora to your project and build your first form in just a few minutes."
 };
+

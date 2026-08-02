@@ -1,14 +1,14 @@
-export const npmInstallSnippet = `npm install form-library`;
+export const npmInstallSnippet = `npm install skemvora`;
 
-export const npmInstallFullCode = `npm install form-library`;
+export const npmInstallFullCode = `npm install skemvora`;
 
-export const yarnInstallSnippet = `yarn add form-library`;
+export const yarnInstallSnippet = `yarn add skemvora`;
 
-export const yarnInstallFullCode = `yarn add form-library`;
+export const yarnInstallFullCode = `yarn add skemvora`;
 
-export const verifyImportSnippet = `import { Form } from "form-library";`;
+export const verifyImportSnippet = `import { Form } from "skemvora";`;
 
-export const verifyImportFullCode = `import { Form } from "form-library";`;
+export const verifyImportFullCode = `import { Form } from "skemvora";`;
 
 export const firstFormConfigSnippet = `const formData = [
   {
@@ -27,7 +27,7 @@ export const firstFormConfigSnippet = `const formData = [
 
 export const firstFormConfigFullCode = firstFormConfigSnippet;
 
-export const firstFormRenderSnippet = `import { Form } from "form-library";
+export const firstFormRenderSnippet = `import { Form } from "skemvora";
 
 function App() {
   return (
@@ -41,13 +41,13 @@ export default App;`;
 
 export const firstFormRenderFullCode = firstFormRenderSnippet;
 
-export const conditionalFormSnippet = `import { ConditionalForm } from "form-library";`;
+export const conditionalFormSnippet = `import { ConditionalForm } from "skemvora";`;
 
 export const conditionalFormFullCode = conditionalFormSnippet;
 
 export const localInstallationSnippet = `{
   "dependencies": {
-    "form-library": "file:../path-to-form-library"
+    "skemvora": "file:../path-to-skemvora"
   }
 }`;
 
@@ -57,6 +57,6 @@ export const reinstallSnippet = `npm install`;
 
 export const reinstallFullCode = reinstallSnippet;
 
-export const moduleNotFoundSnippet = `Cannot resolve 'form-library'`;
+export const moduleNotFoundSnippet = `Cannot resolve 'skemvora'`;
 
 export const moduleNotFoundFullCode = moduleNotFoundSnippet;

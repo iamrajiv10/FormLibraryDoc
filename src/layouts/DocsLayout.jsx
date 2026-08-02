@@ -3,6 +3,7 @@ import { Box, Toolbar } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import Header from '../components/Header/Header';
 import Sidebar from '../components/Sidebar/Sidebar';
+import ScrollToTop from '../components/ScrollToTop/ScrollToTop';
 
 const DocsLayout = ({ toggleTheme, mode }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,6 +14,7 @@ const DocsLayout = ({ toggleTheme, mode }) => {
 
   return (
     <Box sx={{ display: 'flex' }}>
+      <ScrollToTop />
       <Header onMenuClick={handleDrawerToggle} toggleTheme={toggleTheme} mode={mode} />
       <Sidebar mobileOpen={mobileOpen} handleDrawerToggle={handleDrawerToggle} />
       <Box

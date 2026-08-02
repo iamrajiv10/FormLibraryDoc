@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
+import { Form } from 'skemvora';
 
 import {
     PageHeader,
@@ -13,7 +14,7 @@ import {
 
 import {
     overviewContent,
-    whyFormLibraryContent,
+    whySkemvoraContent,
     philosophyContent,
     featuresContent,
     howItWorksContent,
@@ -24,9 +25,11 @@ import {
 
 import {
     configurationSnippet,
-    configurationFullCode
+    configurationFullCode,
+    overviewFormData
 } from './codeExample';
 import CodeBlock from '../../../components/CodeBlock/CodeBlock';
+import LivePreview from '../../../components/LivePreview/LivePreview';
 
 const Overview = () => {
     return (
@@ -56,18 +59,18 @@ const Overview = () => {
             </ContentBlock>
 
             {/* ==========================================
-          WHY FORM LIBRARY
+          WHY SKEMVORA
       ========================================== */}
 
-            <ContentSection title={whyFormLibraryContent.title}>
+            <ContentSection title={whySkemvoraContent.title}>
                 <ContentBlock>
-                    {whyFormLibraryContent.intro}
+                    {whySkemvoraContent.intro}
                 </ContentBlock>
 
-                <BulletList items={whyFormLibraryContent.challenges} />
+                <BulletList items={whySkemvoraContent.challenges} />
 
                 <ContentBlock>
-                    {whyFormLibraryContent.conclusion}
+                    {whySkemvoraContent.conclusion}
                 </ContentBlock>
             </ContentSection>
 
@@ -77,7 +80,7 @@ const Overview = () => {
 
             <ContentSection title="Core Philosophy">
                 <ContentBlock>
-                    Form Library follows three simple principles:
+                    Skemvora follows three simple principles:
                 </ContentBlock>
 
                 <Grid container spacing={3}>
@@ -116,6 +119,29 @@ const Overview = () => {
                 />
 
                 <Box sx={{ mt: 3 }}>
+                    <Typography
+                        variant="h6"
+                        sx={{
+                            mb: 2,
+                            fontWeight: 600
+                        }}
+                    >
+                        Live Preview
+                    </Typography>
+
+                    <LivePreview>
+                        <Box
+                            sx={{
+                                width: '100%',
+                                maxWidth: 700
+                            }}
+                        >
+                            <Form data={overviewFormData} />
+                        </Box>
+                    </LivePreview>
+                </Box>
+
+                <Box sx={{ mt: 3 }}>
                     <ContentBlock>
                         {howItWorksContent.conclusion}
                     </ContentBlock>
@@ -149,7 +175,7 @@ const Overview = () => {
 
             <ContentSection title={useCasesContent.title}>
                 <ContentBlock>
-                    Form Library is a good choice when:
+                    Skemvora is a good choice when:
                 </ContentBlock>
 
                 <BulletList items={useCasesContent.items} />
@@ -171,3 +197,4 @@ const Overview = () => {
 };
 
 export default Overview;
+
