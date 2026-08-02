@@ -1,313 +1,281 @@
-import React from 'react';
 import { Box, Divider, Typography } from '@mui/material';
-
 import { Form } from 'skemvora';
-
 
 import {
   PageHeader,
   ContentSection,
-  ContentBlock,
+  PropertyExample,
+  PropsSection,
   InfoCallout,
-  BulletList,
-  ChipGroup,
-  PropsTable
+  ChipGroup
 } from '../../../components/Customs';
 
+import {
+  overviewContent,
+  relatedDocs,
+  nextStepContent
+} from './content';
+
+import {
+  basicExampleData,
+  addButtonPositionExampleData,
+  deleteButtonPositionExampleData,
+  gridExampleData,
+  requiredExampleData,
+  initialValuesExampleData,
+  fullExampleData
+} from './example';
+
+import {
+  basicSnippet,
+  basicFullCode,
+  addButtonPositionSnippet,
+  addButtonPositionFullCode,
+  deleteButtonPositionSnippet,
+  deleteButtonPositionFullCode,
+  gridSnippet,
+  gridFullCode,
+  requiredSnippet,
+  requiredFullCode,
+  initialValuesSnippet,
+  initialValuesFullCode,
+  fullExampleSnippet,
+  fullExampleCode
+} from './codeExample';
+
+import { propsData } from './props';
 import LivePreview from '../../../components/LivePreview/LivePreview';
 import CodeBlock from '../../../components/CodeBlock/CodeBlock';
 
-import { repeatableGroupFormData } from './repeatableGroupData';
-
-import {
-  basicRepeatableSnippet,
-  repeatableUsageSnippet,
-  howItWorksSnippet,
-  addButtonPositionSnippet,
-  deleteButtonPositionSnippet,
-  gridLayoutSnippet,
-  validationSnippet,
-  initialValuesSnippet,
-  conditionalRenderingSnippet,
-  fullExampleSnippet
-} from './snippetCode';
-
-import {
-  basicRepeatableFullCode,
-  repeatableUsageFullCode,
-  howItWorksFullCode,
-  addButtonPositionFullCode,
-  deleteButtonPositionFullCode,
-  gridLayoutFullCode,
-  validationFullCode,
-  initialValuesFullCode,
-  conditionalRenderingFullCode,
-  fullExampleFullCode,
-  repeatableGroupPropsData
-} from './fullCode';
-
-const RepeatableGroupPage = () => {
+function RepeatableGroup() {
   return (
     <Box sx={{ pb: 8, maxWidth: '1000px', mx: 'auto' }}>
       <PageHeader
-        title="Repeatable Group"
-        description="Repeatable Group allows developers to create dynamic sections where users can add or remove multiple sets of fields."
-        details="Instead of creating duplicate fields manually, developers can define one group structure and allow users to create multiple entries dynamically."
+        title={overviewContent.title}
+        description={overviewContent.description}
+        details={overviewContent.details}
       />
-
-      <InfoCallout sx={{ mb: 5 }}>
-        Repeatable Group is ideal for repeating data like education history, work experience, addresses, or certifications.
-      </InfoCallout>
-
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="common-examples" title="Common Examples">
-        <BulletList
-          items={['Education history', 'Work experience', 'Multiple addresses', 'Certifications']}
-        />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="basic-example" title="Basic Example">
-        <ContentBlock>Add Live Preview.</ContentBlock>
-
-        <LivePreview>
-          <Box sx={{ width: '100%', maxWidth: 520 }}>
-            <Form data={repeatableGroupFormData} />
-          </Box>
-        </LivePreview>
-
-        <CodeBlock language="jsx" snippet={basicRepeatableSnippet} fullCode={basicRepeatableFullCode} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            Initially one group appears. Users can click <strong>Add</strong> to create another education entry.
-          </ContentBlock>
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="how-it-works" title="How Repeatable Group Works">
-        <ContentBlock>
-          Repeatable Group contains:
-        </ContentBlock>
-        <BulletList items={['group name', 'fields configuration', 'add control', 'delete control']} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            <strong>Flow:</strong>
-          </ContentBlock>
-        </Box>
+      <ContentSection
+        id="basic-example"
+        title="Basic Example (Mandatory Properties)"
+      >
+        <Typography>
+          Repeatable Group is rendered when the field type is set to
+          <Typography
+            component="span"
+            sx={{
+              mx: 1,
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            "repeatableGroup"
+          </Typography>
+          .
+        </Typography>
 
         <Typography
           sx={{
-            mt: 1,
-            mb: 0,
-            p: 3,
-            borderRadius: 2,
-            border: '1px solid',
-            borderColor: 'divider',
-            textAlign: 'center',
-            bgcolor: 'background.paper'
+            mt: 2,
+            lineHeight: 1.9
           }}
         >
-          <div>User clicks Add</div>
-          <div style={{ marginTop: 8 }}>↓</div>
-          <div style={{ marginTop: 8 }}>New field group is created</div>
-          <div style={{ marginTop: 8 }}>↓</div>
-          <div style={{ marginTop: 8 }}>User fills information</div>
-          <div style={{ marginTop: 8 }}>↓</div>
-          <div style={{ marginTop: 8 }}>User can add more groups</div>
+          A Repeatable Group contains a set of{' '}
+          <Typography
+            component="span"
+            sx={{
+              fontFamily: 'monospace',
+              color: 'primary.main'
+            }}
+          >
+            fields
+          </Typography>{' '}
+          that can be added or removed dynamically. Instead of creating
+          duplicate fields manually, developers define one group structure and
+          users can create multiple entries.
         </Typography>
-
-        <Box sx={{ mt: 3 }}>
-          <CodeBlock language="jsx" snippet={howItWorksSnippet} fullCode={howItWorksFullCode} />
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="adding-multiple-entries" title="Adding Multiple Entries">
-        <ContentBlock>
-          Each group maintains its own values.
-        </ContentBlock>
-
-        <Box sx={{ mt: 2 }}>
-          <Typography sx={{ fontFamily: 'monospace', lineHeight: 1.8 }}>
-            Education 1
-            <br />
-            University
-            <br />
-            Institute
-            <br />
-            Year
-            <br />
-            <br />
-            Click Add
-            <br />
-            <br />
-            Education 2
-            <br />
-            University
-            <br />
-            Institute
-            <br />
-            Year
-          </Typography>
-        </Box>
-
-        <CodeBlock language="jsx" snippet={repeatableUsageSnippet} fullCode={repeatableUsageFullCode} />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="delete-group" title="Delete Group">
-        <ContentBlock>
-          Users can remove unwanted entries. Delete action removes only that specific group.
-        </ContentBlock>
-
-        <Box sx={{ mt: 2 }}>
-          <Typography sx={{ fontFamily: 'monospace', lineHeight: 1.8 }}>
-            Education 1
-            <br />
-            [Delete]
-          </Typography>
-        </Box>
-
-        <CodeBlock language="jsx" snippet={deleteButtonPositionSnippet} fullCode={deleteButtonPositionFullCode} />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="add-button-position" title="Add Button Position">
-        <ContentBlock>
-          Developers can control where the add button appears.
-        </ContentBlock>
-
-        <BulletList items={['header-left', 'header-right', 'bottom-left', 'bottom-right']} />
-
-        <CodeBlock language="jsx" snippet={addButtonPositionSnippet} fullCode={addButtonPositionFullCode} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            Example: <strong>addButtonPosition="header-right"</strong>
-          </ContentBlock>
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="delete-button-position" title="Delete Button Position">
-        <ContentBlock>
-          Delete button position can also be configured.
-        </ContentBlock>
-
-        <BulletList items={['header-left', 'header-right', 'bottom-left', 'bottom-right']} />
-
-        <CodeBlock language="jsx" snippet={deleteButtonPositionSnippet} fullCode={deleteButtonPositionFullCode} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            Example: <strong>deleteButtonPosition="header-right"</strong>
-          </ContentBlock>
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="grid-layout" title="Repeatable Group With Grid Layout">
-        <ContentBlock>
-          Repeatable Group supports grid layout inside fields. Each repeated item follows the same responsive layout.
-        </ContentBlock>
-
-        <CodeBlock language="jsx" snippet={gridLayoutSnippet} fullCode={gridLayoutFullCode} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            Example uses <strong>grid.md</strong> and <strong>grid.xs</strong> per field.
-          </ContentBlock>
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="with-validation" title="Repeatable Group With Validation">
-        <ContentBlock>
-          Fields inside Repeatable Group support normal validation. Each added group is validated separately.
-        </ContentBlock>
-
-        <CodeBlock language="jsx" snippet={validationSnippet} fullCode={validationFullCode} />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="initial-values" title="Repeatable Group With Initial Values">
-        <ContentBlock>
-          Existing data can be loaded into repeatable sections.
-        </ContentBlock>
-
-        <CodeBlock language="jsx" snippet={initialValuesSnippet} fullCode={initialValuesFullCode} />
-
-        <Box sx={{ mt: 3 }}>
-          <ContentBlock>
-            Multiple groups can be prefilled.
-          </ContentBlock>
-        </Box>
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="conditional-rendering" title="Repeatable Group With Conditional Rendering">
-        <ContentBlock>
-          Fields inside repeatable groups can also use conditions. Each repeated section maintains its own conditional logic.
-        </ContentBlock>
-
-        <CodeBlock language="jsx" snippet={conditionalRenderingSnippet} fullCode={conditionalRenderingFullCode} />
-      </ContentSection>
-
-      <Divider sx={{ my: 2 }} />
-
-      <ContentSection id="full-example" title="Full Example">
-        <ContentBlock>
-          Scenario: Education history form.
-          <br />
-          Allow: Add multiple education records, delete records, grid layout, validation.
-        </ContentBlock>
 
         <LivePreview>
           <Box sx={{ width: '100%', maxWidth: 520 }}>
-            <Form data={repeatableGroupFormData} />
+            <Form data={basicExampleData} />
           </Box>
         </LivePreview>
 
-        <CodeBlock language="jsx" snippet={fullExampleSnippet} fullCode={fullExampleFullCode} />
-      </ContentSection>
+        <CodeBlock
+          language="jsx"
+          snippet={basicSnippet}
+          fullCode={basicFullCode}
+        />
 
+        <InfoCallout>
+          Like all Form Library fields, Repeatable Groups support validation,
+          responsive layouts, styling customization, initial values, disabled
+          states, and conditional rendering.
+        </InfoCallout>
+      </ContentSection>
       <Divider sx={{ my: 2 }} />
 
-      <ContentSection id="supported-properties" title="Supported Properties">
-        <PropsTable data={repeatableGroupPropsData} />
+      <ContentSection
+        id="properties"
+        title="Group Properties"
+      >
+        <PropertyExample
+          title="addButtonPosition"
+          description="Controls where the add button is placed inside the group."
+          previewData={addButtonPositionExampleData}
+          snippet={addButtonPositionSnippet}
+          fullCode={addButtonPositionFullCode}
+          note='Supported positions: header-left, header-right, bottom-left, bottom-right.'
+        >
+        </PropertyExample>
+        <Divider sx={{ my: 2 }} />
 
-        <Box sx={{ mt: 3 }}>
-          <ChipGroup
-            title="Related Documentation"
-            items={[
-              'Form',
-              'ConditionalForm',
-              'Grid Layout',
-              'Validation',
-              'Initial Values',
-              'Button Configuration',
-              'Form Styling'
-            ]}
-          />
-        </Box>
+        <PropertyExample
+          title="deleteButtonPosition"
+          description="Controls where the delete button is placed inside the group."
+          previewData={deleteButtonPositionExampleData}
+          snippet={deleteButtonPositionSnippet}
+          fullCode={deleteButtonPositionFullCode}
+          note='Supported positions: header-left, header-right, bottom-left, bottom-right.'
+        >
+        </PropertyExample>
+
       </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="validation"
+        title="Validation Properties"
+      >
+        <PropertyExample
+          title="required"
+          description="Fields inside the group can be marked as mandatory. Each added group is validated separately."
+          previewData={requiredExampleData}
+          snippet={requiredSnippet}
+          fullCode={requiredFullCode}
+          note='Default validation message: This is a required field.'
+        >
+        </PropertyExample>
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="styling"
+        title="Styling Properties"
+      >
+        <PropertyExample
+          title="grid"
+          description="Control how each field inside the group is displayed within responsive layouts."
+          previewData={gridExampleData}
+          snippet={gridSnippet}
+          fullCode={gridFullCode}
+          note='The same responsive grid layout is applied to every repeated entry.'
+        >
+        </PropertyExample>
+
+        <InfoCallout>
+          Field-level styles override global form styles.
+        </InfoCallout>
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="initial-values"
+        title="Initial Value Properties"
+      >
+        <PropertyExample
+          title="initialValues"
+          description="Existing data can be loaded into repeatable sections. Multiple groups can be prefilled."
+          previewData={initialValuesExampleData}
+          snippet={initialValuesSnippet}
+          fullCode={initialValuesFullCode}
+        >
+        </PropertyExample>
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <ContentSection
+        id="full-example"
+        title="Full Example"
+      >
+
+        <PropertyExample
+          description="This example demonstrates a complete education history form with add/delete buttons, grid layout, and validation working together."
+          previewData={fullExampleData}
+          snippet={fullExampleSnippet}
+          fullCode={fullExampleCode}
+        />
+
+      </ContentSection>
+      <Divider sx={{ my: 2 }} />
+
+      <PropsSection
+        id="supported-properties"
+        title="Supported Properties"
+        data={propsData}
+      />
+      <Divider sx={{ my: 2 }} />
+
+
+      <ContentSection
+        id="related-documentation"
+        title="Related Documentation"
+      >
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mb: 2
+          }}
+        >
+          Components
+        </Typography>
+
+        <ChipGroup items={relatedDocs.components} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Other Fields
+        </Typography>
+
+        <ChipGroup items={relatedDocs.fields} />
+
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 600,
+            mt: 4,
+            mb: 2
+          }}
+        >
+          Advanced Features
+        </Typography>
+
+        <ChipGroup items={relatedDocs.features} />
+      </ContentSection>
+
+      <ContentSection
+        id="next-step"
+        title="Next Step"
+      >
+        <InfoCallout>
+          {nextStepContent.description}
+        </InfoCallout>
+      </ContentSection>
+
     </Box>
   );
-};
+}
 
-export default RepeatableGroupPage;
+export default RepeatableGroup;
 
