@@ -59,3 +59,9 @@ export const nextStepContent = {
     'Now that Skemvora is installed, continue to the Quick Start guide to build your first fully functional form and understand the basic workflow used throughout the documentation.'
 };
 
+export const troubleshootingContent = {
+  title: 'Troubleshooting',
+  description:
+    'If you run into issues during installation, review the common problems below or reinstall the package to reset your environment.'
+};
+
